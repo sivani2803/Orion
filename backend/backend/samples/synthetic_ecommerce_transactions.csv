@@ -1,0 +1,173 @@
+transaction_id,transaction_date,country,device_type,payment_method,session_duration_sec,items_count,order_value,is_returned
+SYN-TX-5000,2025-02-01,USA,Mobile,Card,300.7,5.0,287.01,False
+SYN-TX-5001,2025-02-03,USA,Desktop,Card,243.1,4.0,140.89,False
+SYN-TX-5002,2025-02-05,USA,Desktop,Digital Wallet,263.9,3.0,120.0,False
+SYN-TX-5003,2025-02-07,India,Desktop,Bank Transfer,366.6,4.0,189.02,True
+SYN-TX-5004,2025-02-09,Canada,Mobile,Digital Wallet,302.4,6.0,203.69,False
+SYN-TX-5005,2025-02-11,India,Mobile,Card,432.7,2.0,123.74,False
+SYN-TX-5006,2025-02-13,Germany,Mobile,Card,426.2,5.0,151.14,False
+SYN-TX-5007,2025-02-15,Germany,Desktop,Digital Wallet,145.0,5.0,200.93,False
+SYN-TX-5008,2025-02-17,UK,Mobile,Card,51.8,3.0,100.99,False
+SYN-TX-5009,2025-02-19,India,Mobile,Card,,3.0,74.27,False
+SYN-TX-5010,2025-02-21,UK,Mobile,Card,133.2,7.0,348.03,False
+SYN-TX-5011,2025-02-23,UK,Desktop,Card,275.5,3.0,186.89,False
+SYN-TX-5012,2025-02-25,Germany,Mobile,Card,273.4,5.0,137.28,False
+SYN-TX-5013,2025-02-27,UK,Desktop,Card,234.5,2.0,107.24,False
+SYN-TX-5014,2025-03-01,USA,Desktop,Digital Wallet,343.0,7.0,456.87,False
+SYN-TX-5015,2025-03-03,UK,Desktop,Card,893.8,5.0,300.8,True
+SYN-TX-5016,2025-03-05,USA,Mobile,Digital Wallet,231.5,6.0,258.26,False
+SYN-TX-5017,2025-03-07,Canada,Mobile,Card,307.9,5.0,204.87,False
+SYN-TX-5018,2025-03-09,UK,Mobile,Digital Wallet,263.8,3.0,114.16,False
+SYN-TX-5019,2025-03-11,Canada,Mobile,Card,184.7,3.0,190.43,True
+SYN-TX-5020,2025-03-13,UK,mobile,Card,368.5,5.0,361.25,False
+SYN-TX-5021,2025-03-15,Canada,Mobile,Card,224.8,7.0,438.81,False
+SYN-TX-5022,2025-03-17,USA,Mobile,Card,160.9,1.0,61.44,True
+SYN-TX-5023,2025-03-19,India,Mobile,Card,168.6,6.0,242.74,True
+SYN-TX-5024,2025-03-21,UK,Desktop,Digital Wallet,441.3,6.0,229.16,False
+SYN-TX-5025,2025-03-23,USA,Mobile,Bank Transfer,363.4,1.0,64.47,False
+SYN-TX-5026,2025-03-25,USA,Desktop,Card,197.4,1.0,67.3,False
+SYN-TX-5027,2025-03-27,USA,Mobile,Card,339.9,5.0,262.21,False
+SYN-TX-5028,2025-03-29,UK,Tablet,,265.6,6.0,215.57,False
+SYN-TX-5029,2025-03-31,Canada,Desktop,Digital Wallet,310.9,3.0,206.95,False
+SYN-TX-5030,2025-04-02,India,Mobile,Card,181.7,5.0,125.13,False
+SYN-TX-5031,2025-04-04,Germany,Mobile,Digital Wallet,135.9,7.0,151.35,False
+SYN-TX-5032,2025-04-06,UK,Mobile,Card,224.0,3.0,201.98,True
+SYN-TX-5033,2025-04-08,UK,Mobile,Digital Wallet,151.3,2.0,109.31,False
+SYN-TX-5034,2025-04-10,Canada,Mobile,Card,144.2,7.0,285.23,False
+SYN-TX-5035,2025-04-12,Canada,Desktop,Card,105.8,2.0,81.93,False
+SYN-TX-5036,2025-04-14,USA,Desktop,Card,52.1,4.0,103.52,False
+SYN-TX-5037,2025-04-16,India,Mobile,Digital Wallet,199.5,4.0,154.16,False
+SYN-TX-5038,2025-04-18,UK,Desktop,Card,486.9,4.0,226.3,False
+SYN-TX-5039,2025-04-20,Canada,Mobile,Digital Wallet,421.7,2.0,95.54,False
+SYN-TX-5040,2025-04-22,India,Tablet,Digital Wallet,619.7,5.0,301.04,True
+SYN-TX-5041,2025-04-24,Canada,Mobile,Digital Wallet,140.2,5.0,185.66,False
+SYN-TX-5042,2025-04-26,USA,Desktop,Card,381.8,2.0,141.4,False
+SYN-TX-5043,2025-04-28,Germany,Desktop,Card,246.0,4.0,250.86,False
+SYN-TX-5044,2025-04-30,USA,Mobile,Card,168.8,1.0,58.5,True
+SYN-TX-5045,2025-05-02,Canada,Mobile,Digital Wallet,456.5,2.0,74.32,False
+SYN-TX-5046,2025-05-04,USA,Mobile,Bank Transfer,247.5,7.0,315.78,False
+SYN-TX-5047,2025-05-06,Germany,Desktop,Card,77.5,4.0,236.37,False
+SYN-TX-5048,2025-05-08,India,Mobile,Digital Wallet,419.2,5.0,289.4,False
+SYN-TX-5049,2025-05-10,USA,Desktop,Card,326.8,7.0,400.69,False
+SYN-TX-5050,2025-05-12,UK,Desktop,Card,284.6,5.0,226.44,False
+SYN-TX-5051,2025-05-14,Germany,Desktop,Card,,6.0,207.13,False
+SYN-TX-5052,2025-05-16,UK,Mobile,Digital Wallet,303.8,5.0,241.94,False
+SYN-TX-5053,2025-05-18,USA,Mobile,Card,573.6,4.0,182.72,False
+SYN-TX-5054,2025-05-20,USA,Desktop,Card,321.7,5.0,289.1,False
+SYN-TX-5055,2025-05-22,UK,Mobile,Digital Wallet,95.4,3.0,97.76,False
+SYN-TX-5056,2025-05-24,Germany,Desktop,Card,335.6,7.0,270.5,False
+SYN-TX-5057,2025-05-26,Germany,Mobile,Card,323.6,2.0,121.5,False
+SYN-TX-5058,2025-05-28,USA,Mobile,Card,399.2,7.0,312.99,False
+SYN-TX-5059,2025-05-30,UK,Desktop,Card,318.5,7.0,385.43,False
+SYN-TX-5060,2025-06-01,UK, Desktop ,Card,144.5,1.0,44.2,True
+SYN-TX-5061,2025-06-03,USA,Mobile,Card,275.8,5.0,360.62,True
+SYN-TX-5062,2025-06-05,Canada,Mobile,Digital Wallet,226.3,7.0,435.87,False
+SYN-TX-5063,2025-06-07,USA,Mobile,Card,294.9,5.0,335.1,False
+SYN-TX-5064,2025-06-09,UK,Desktop,Digital Wallet,465.8,3.0,216.93,False
+SYN-TX-5065,2025-06-11,India,Mobile,Card,175.9,7.0,368.66,False
+SYN-TX-5066,2025-06-13,UK,Mobile,Card,671.0,4.0,271.12,False
+SYN-TX-5067,2025-06-15,Germany,Mobile,Card,334.4,1.0,69.3,False
+SYN-TX-5068,2025-06-17,USA,Tablet,Card,420.5,2.0,113.09,False
+SYN-TX-5069,2025-06-19,USA,Mobile,Card,389.6,5.0,278.31,True
+SYN-TX-5070,2025-06-21,USA,Tablet,Card,326.8,4.0,130.71,False
+SYN-TX-5071,2025-06-23,Canada,Desktop,Bank Transfer,361.2,2.0,63.98,True
+SYN-TX-5072,2025-06-25,Canada,Mobile,Digital Wallet,25.0,6.0,355.28,False
+SYN-TX-5073,2025-06-27,USA,Desktop,Card,389.2,1.0,46.33,False
+SYN-TX-5074,2025-06-29,USA,Desktop,Digital Wallet,151.9,2.0,105.83,False
+SYN-TX-5075,2025-07-01,USA,Mobile,Digital Wallet,256.2,4.0,218.56,False
+SYN-TX-5076,2025-07-03,Germany,Mobile,Digital Wallet,325.5,1.0,67.1,False
+SYN-TX-5077,2025-07-05,Germany,Desktop,Card,477.3,3.0,246.06,False
+SYN-TX-5078,2025-07-07,Germany,Desktop,Card,151.9,7.0,213.7,False
+SYN-TX-5079,2025-07-09,India,Desktop,Card,202.6,7.0,444.75,False
+SYN-TX-5080,2025-07-11,USA,Tablet,Card,219.4,7.0,397.13,False
+SYN-TX-5081,2025-07-13,Germany,Mobile,Card,297.0,3.0,151.41,False
+SYN-TX-5082,2025-07-15,Germany,Desktop,Digital Wallet,227.6,1.0,51.41,False
+SYN-TX-5083,2025-07-17,USA,Desktop,Bank Transfer,362.1,6.0,254.97,False
+SYN-TX-5084,2025-07-19,India,Mobile,,79.7,3.0,108.53,False
+SYN-TX-5085,2025-07-21,USA,Mobile,Card,244.4,6.0,219.37,True
+SYN-TX-5086,2025-07-23,Canada,Mobile,Card,604.3,1.0,123.42,False
+SYN-TX-5087,2025-07-25,Canada,Desktop,Card,227.9,5.0,177.51,False
+SYN-TX-5088,2025-07-27,India,Mobile,Digital Wallet,335.1,5.0,342.91,False
+SYN-TX-5089,2025-07-29,UK,Desktop,Card,437.3,7.0,272.59,False
+SYN-TX-5090,2025-07-31,USA,Mobile,Digital Wallet,329.0,1.0,80.15,False
+SYN-TX-5091,2025-08-02,Canada,Mobile,Bank Transfer,703.6,3.0,139.1,False
+SYN-TX-5092,2025-08-04,Canada,Desktop,Digital Wallet,279.5,7.0,299.86,False
+SYN-TX-5093,2025-08-06,UK,Mobile,Digital Wallet,372.2,3.0,195.34,False
+SYN-TX-5094,2025-08-08,Canada,Desktop,Card,304.0,5.0,176.58,False
+SYN-TX-5095,2025-08-10,USA,Mobile,Card,538.8,2.0,160.35,False
+SYN-TX-5096,2025-08-12,Germany,Tablet,Card,208.6,6.0,225.01,False
+SYN-TX-5097,2025-08-14,India,Mobile,Digital Wallet,734.5,2.0,141.86,False
+SYN-TX-5098,2025-08-16,USA,Tablet,Card,178.6,5.0,263.16,True
+SYN-TX-5099,2025-08-18,UK,Desktop,Digital Wallet,635.8,7.0,393.6,False
+SYN-TX-5100,2025-08-20,India,Mobile,Card,140.8,5.0,130.38,False
+SYN-TX-5101,2025-08-22,Canada,Mobile,Card,378.9,4.0,157.86,False
+SYN-TX-5102,2025-08-24,India,Mobile,Card,265.6,2.0,77.45,True
+SYN-TX-5103,2025-08-26,UK,Desktop,Bank Transfer,432.4,3.0,138.99,False
+SYN-TX-5104,2025-08-28,India,Desktop,Card,339.7,6.0,199.32,False
+SYN-TX-5105,2025-08-30,USA,Mobile,Card,419.6,2.0,173.52,False
+SYN-TX-5106,2025-09-01,UK,Mobile,Card,137.6,5.0,262.04,True
+SYN-TX-5107,2025-09-03,UK,Desktop,Digital Wallet,90.2,4.0,218.15,False
+SYN-TX-5108,2025-09-05,Canada,Mobile,Bank Transfer,123.4,3.0,136.45,False
+SYN-TX-5109,2025-09-07,India,Desktop,Card,121.4,6.0,215.16,False
+SYN-TX-5110,2025-09-09,Canada,Mobile,Bank Transfer,136.6,3.0,136.46,False
+SYN-TX-5111,2025-09-11,Germany,Desktop,Card,186.1,3.0,130.66,False
+SYN-TX-5112,2025-09-13,UK,Tablet,Digital Wallet,185.1,4.0,2490.0,False
+SYN-TX-5113,2025-09-15,UK,Mobile,Card,269.3,6.0,258.59,False
+SYN-TX-5114,2025-09-17,UK,Mobile,Card,158.9,7.0,324.97,False
+SYN-TX-5115,2025-09-19,USA,Mobile,Digital Wallet,166.9,5.0,348.58,True
+SYN-TX-5116,2025-09-21,UK,Desktop,Card,236.1,5.0,173.11,False
+SYN-TX-5117,2025-09-23,India,Mobile,Card,465.1,6.0,324.63,True
+SYN-TX-5118,2025-09-25,Canada,Tablet,Digital Wallet,206.4,2.0,80.98,False
+SYN-TX-5119,2025-09-27,Canada,Desktop,Bank Transfer,259.1,2.0,116.15,False
+SYN-TX-5120,2025-09-29,UK,Mobile,Card,283.8,4.0,246.38,False
+SYN-TX-5121,2025-10-01,UK,Desktop,Digital Wallet,146.9,5.0,163.02,False
+SYN-TX-5122,2025-10-03,USA,Mobile,Digital Wallet,218.6,5.0,248.09,True
+SYN-TX-5123,2025-10-05,UK,Desktop,Card,175.2,2.0,96.52,False
+SYN-TX-5124,2025-10-07,UK,Mobile,Digital Wallet,441.1,6.0,181.71,False
+SYN-TX-5125,2025-10-09,USA,Desktop,Card,421.3,3.0,209.33,False
+SYN-TX-5126,2025-10-11,USA,Tablet,Digital Wallet,164.3,7.0,292.77,False
+SYN-TX-5127,2025-10-13,Germany,Desktop,Card,256.2,6.0,364.33,False
+SYN-TX-5128,2025-10-15,UK,Desktop,Card,372.4,7.0,323.63,False
+SYN-TX-5129,2025-10-17,UK,Mobile,Card,319.1,5.0,357.58,False
+SYN-TX-5130,2025-10-19,USA,Desktop,Card,,4.0,160.39,False
+SYN-TX-5131,2025-10-21,UK,Desktop,Digital Wallet,147.4,2.0,100.28,False
+SYN-TX-5132,2025-10-23,UK,Desktop,Bank Transfer,623.2,3.0,218.03,False
+SYN-TX-5133,2025-10-25,UK,Mobile,Card,183.9,7.0,239.2,False
+SYN-TX-5134,2025-10-27,Germany,Mobile,Card,180.7,3.0,123.95,True
+SYN-TX-5135,2025-10-29,USA,Desktop,Card,113.7,1.0,91.96,False
+SYN-TX-5136,2025-10-31,India,Mobile,Card,242.2,2.0,90.95,False
+SYN-TX-5137,2025-11-02,USA,Desktop,Card,492.1,5.0,309.5,False
+SYN-TX-5138,2025-11-04,UK,Desktop,Digital Wallet,317.3,5.0,305.57,False
+SYN-TX-5139,2025-11-06,USA,Tablet,Digital Wallet,253.3,7.0,430.21,False
+SYN-TX-5140,2025-11-08,UK,Mobile,Card,404.5,7.0,463.9,False
+SYN-TX-5141,2025-11-10,USA,Tablet,Card,485.4,4.0,212.21,False
+SYN-TX-5142,2025-11-12,India,Mobile,Digital Wallet,420.8,4.0,198.64,False
+SYN-TX-5143,2025-11-14,UK,Mobile,Card,72.4,6.0,142.92,False
+SYN-TX-5144,2025-11-16,Germany,Desktop,Card,406.5,1.0,83.44,False
+SYN-TX-5145,2025-11-18,USA,Mobile,Card,346.0,5.0,346.5,False
+SYN-TX-5146,2025-11-20,USA,Mobile,Card,162.1,4.0,193.13,False
+SYN-TX-5147,2025-11-22,UK,Mobile,Card,346.8,6.0,192.94,False
+SYN-TX-5148,2025-11-24,UK,Mobile,Digital Wallet,492.6,6.0,241.86,False
+SYN-TX-5149,2025-11-26,UK,Desktop,Card,188.8,5.0,249.33,True
+SYN-TX-5150,2025-11-28,India,Mobile,Digital Wallet,437.3,5.0,328.68,False
+SYN-TX-5151,2025-11-30,Canada,Mobile,Card,321.2,5.0,145.56,False
+SYN-TX-5152,2025-12-02,India,Desktop,Digital Wallet,26.4,5.0,252.16,False
+SYN-TX-5153,2025-12-04,USA,Mobile,Card,264.2,2.0,113.72,False
+SYN-TX-5154,2025-12-06,Canada,Desktop,Card,314.0,2.0,177.86,False
+SYN-TX-5155,2025-12-08,Germany,Tablet,Card,223.8,6.0,184.59,False
+SYN-TX-5156,2025-12-10,Germany,Desktop,Card,328.0,5.0,336.64,False
+SYN-TX-5157,2025-12-12,India,Desktop,Card,248.0,2.0,109.39,False
+SYN-TX-5158,2025-12-14,Germany,Mobile,Digital Wallet,815.5,7.0,439.67,True
+SYN-TX-5159,2025-12-16,India,Desktop,Card,214.5,7.0,173.08,False
+SYN-TX-5160,2025-12-18,Canada,Mobile,Card,165.0,5.0,253.84,True
+SYN-TX-5161,2025-12-20,USA,Mobile,Card,425.2,2.0,166.54,True
+SYN-TX-5162,2025-12-22,Germany,Desktop,Digital Wallet,231.1,7.0,281.46,False
+SYN-TX-5163,2025-12-24,UK,Mobile,Digital Wallet,255.8,2.0,102.89,True
+SYN-TX-5164,2025-12-26,India,Desktop,Digital Wallet,243.2,4.0,203.4,False
+SYN-TX-5165,2025-12-28,Canada,Desktop,Digital Wallet,412.3,7.0,351.51,False
+SYN-TX-5166,2025-12-30,USA,Tablet,Digital Wallet,135.9,4.0,135.41,False
+SYN-TX-5167,2026-01-01,USA,Mobile,Digital Wallet,436.8,2.0,116.73,False
+SYN-TX-5168,2026-01-03,USA,Mobile,Card,362.0,1.0,90.41,True
+SYN-TX-5169,2026-01-05,UK,Desktop,Digital Wallet,672.1,3.0,265.78,False
+SYN-TX-5002,2025-02-05,USA,Desktop,Digital Wallet,263.9,3.0,120.0,False
+SYN-TX-5047,2025-05-06,Germany,Desktop,Card,77.5,4.0,236.37,False

@@ -1,0 +1,153 @@
+student_id,assessment_date,department,study_mode,study_hours_weekly,attendance_pct,midterm_score,final_score,pass_status
+SYN-STU-2000,2025-01-10,Mathematics,Online,16.0,84.0,87.4,92.0,Pass
+SYN-STU-2001,2025-01-12,Data Science,Full-Time,6.2,70.7,61.4,52.6,Fail
+SYN-STU-2002,2025-01-14,Business,Full-Time,10.4,77.1,74.6,64.0,Pass
+SYN-STU-2003,2025-01-16,Mathematics,Full-Time,11.1,83.4,74.3,71.4,Pass
+SYN-STU-2004,2025-01-18,Business,Full-Time,12.2,58.7,74.3,66.0,Pass
+SYN-STU-2005,2025-01-20,Computer Science,Full-Time,7.1,84.4,73.5,58.4,Fail
+SYN-STU-2006,2025-01-22,Data Science,Full-Time,10.9,100.0,76.7,79.6,Pass
+SYN-STU-2007,2025-01-24,Computer Science,Online,10.4,77.5,72.3,65.7,Pass
+SYN-STU-2008,2025-01-26,Mathematics,Full-Time,,84.6,92.6,80.1,Pass
+SYN-STU-2009,2025-01-28,Computer Science,Part-Time,18.0,92.2,91.1,92.5,Pass
+SYN-STU-2010,2025-01-30,Data Science,Full-Time,13.3,80.4,70.0,71.3,Pass
+SYN-STU-2011,2025-02-01,Data Science,Part-Time,12.0,76.2,79.2,64.8,Pass
+SYN-STU-2012,2025-02-03,computer science,Part-Time,14.7,59.2,67.6,72.3,Pass
+SYN-STU-2013,2025-02-05,Computer Science,Online,9.9,88.4,84.4,78.1,Pass
+SYN-STU-2014,2025-02-07,Mathematics,Online,8.3,80.9,77.4,67.8,Pass
+SYN-STU-2015,2025-02-09,Business,Full-Time,9.3,71.9,71.8,71.6,Pass
+SYN-STU-2016,2025-02-11,Computer Science,Full-Time,10.8,83.3,76.6,71.0,Pass
+SYN-STU-2017,2025-02-13,Data Science,Full-Time,8.2,76.2,68.5,61.7,Pass
+SYN-STU-2018,2025-02-15,Computer Science,Full-Time,14.8,76.7,83.5,72.8,Pass
+SYN-STU-2019,2025-02-17,Business,Online,17.6,,84.7,84.7,Pass
+SYN-STU-2020,2025-02-19,Data Science,Full-Time,6.1,68.6,65.8,59.2,Fail
+SYN-STU-2021,2025-02-21,Business,Part-Time,14.1,92.5,88.4,81.7,Pass
+SYN-STU-2022,2025-02-23,Computer Science,Full-Time,12.9,68.0,70.7,61.5,Pass
+SYN-STU-2023,2025-02-25,Computer Science,Full-Time,15.7,75.4,76.7,73.6,Pass
+SYN-STU-2024,2025-02-27,Mathematics,Full-Time,13.9,100.0,78.0,77.1,Pass
+SYN-STU-2025,2025-03-01,Mathematics,Part-Time,6.7,93.3,66.3,56.4,Fail
+SYN-STU-2026,2025-03-03,Business,Part-Time,7.7,83.0,60.1,50.9,Fail
+SYN-STU-2027,2025-03-05,Business,Full-Time,14.1,72.6,81.6,76.4,Pass
+SYN-STU-2028,2025-03-07,Business,Full-Time,19.1,76.7,96.6,74.2,Pass
+SYN-STU-2029,2025-03-09,Mathematics,Part-Time,2.9,82.7,72.6,61.8,Pass
+SYN-STU-2030,2025-03-11,Data Science,Full-Time,15.7,82.4,72.7,69.9,Pass
+SYN-STU-2031,2025-03-13,Data Science,Online,19.9,81.1,92.5,93.2,Pass
+SYN-STU-2032,2025-03-15,Computer Science,Full-Time,13.2,81.7,87.2,75.3,Pass
+SYN-STU-2033,2025-03-17,Data Science,Full-Time,16.8,79.9,80.6,80.3,Pass
+SYN-STU-2034,2025-03-19,Data Science,Full-Time,10.5,67.6,71.1,61.4,Pass
+SYN-STU-2035,2025-03-21,Computer Science,Full-Time,13.4,76.8,65.4,65.5,Pass
+SYN-STU-2036,2025-03-23,Computer Science,Full-Time,5.9,91.1,72.5,68.9,Pass
+SYN-STU-2037,2025-03-25,Mathematics,Full-Time,2.3,68.3,52.4,43.6,Fail
+SYN-STU-2038,2025-03-27,Data Science,Online,18.7,80.1,87.3,87.4,Pass
+SYN-STU-2039,2025-03-29,Business,Full-Time,9.1,73.8,61.0,53.0,Fail
+SYN-STU-2040,2025-03-31,Data Science,Full-Time,11.7,83.1,80.2,74.4,Pass
+SYN-STU-2041,2025-04-02,Business,Full-Time,7.1,78.1,74.9,69.4,Pass
+SYN-STU-2042,2025-04-04,Mathematics,Full-Time,7.0,96.8,69.5,69.1,Pass
+SYN-STU-2043,2025-04-06,Computer Science,Full-Time,13.1,87.1,73.3,80.8,Pass
+SYN-STU-2044,2025-04-08,Computer Science,Full-Time,,68.9,57.8,52.5,Fail
+SYN-STU-2045,2025-04-10,Mathematics,Part-Time,15.9,88.7,83.1,72.6,Pass
+SYN-STU-2046,2025-04-12,Mathematics,Full-Time,16.3,74.3,77.4,68.6,Pass
+SYN-STU-2047,2025-04-14,Data Science,Online,15.6,76.2,71.2,73.3,Pass
+SYN-STU-2048,2025-04-16,Mathematics,Full-Time,15.2,85.1,85.3,81.8,Pass
+SYN-STU-2049,2025-04-18,Business,Online,21.9,77.1,87.2,85.1,Pass
+SYN-STU-2050,2025-04-20,Data Science,Full-Time,8.7,90.9,68.4,59.8,Fail
+SYN-STU-2051,2025-04-22,Computer Science,Full-Time,13.7,74.3,73.8,73.1,Pass
+SYN-STU-2052,2025-04-24,Data Science,Part-Time,19.7,75.8,92.7,79.3,Pass
+SYN-STU-2053,2025-04-26,Business,Part-Time,20.3,75.4,90.7,90.5,Pass
+SYN-STU-2054,2025-04-28,Business,Part-Time,6.9,76.3,67.1,74.2,Pass
+SYN-STU-2055,2025-04-30,Business,Full-Time,12.4,93.0,84.6,80.0,Pass
+SYN-STU-2056,2025-05-02,Business,Part-Time,20.8,88.3,84.7,87.6,Pass
+SYN-STU-2057,2025-05-04,Computer Science,Online,16.5,99.1,88.8,83.0,Pass
+SYN-STU-2058,2025-05-06,Data Science,Part-Time,15.0,100.0,87.6,74.6,Pass
+SYN-STU-2059,2025-05-08,Computer Science,Full-Time,12.9,71.7,72.4,64.2,Pass
+SYN-STU-2060,2025-05-10,Computer Science,Part-Time,12.1,82.7,80.0,67.6,Pass
+SYN-STU-2061,2025-05-12,Business,Part-Time,15.4,70.2,73.7,62.6,Pass
+SYN-STU-2062,2025-05-14,Business,Online,12.7,74.2,78.7,79.7,Pass
+SYN-STU-2063,2025-05-16,Computer Science,Full-Time,13.8,75.7,81.0,75.0,Pass
+SYN-STU-2064,2025-05-18, data science ,Full-Time,14.4,71.4,59.8,63.5,Pass
+SYN-STU-2065,2025-05-20,Mathematics,Part-Time,10.6,71.5,79.0,67.2,Pass
+SYN-STU-2066,2025-05-22,Computer Science,Full-Time,16.7,80.6,65.1,67.7,Pass
+SYN-STU-2067,2025-05-24,Business,Part-Time,28.6,69.8,93.7,97.5,Pass
+SYN-STU-2068,2025-05-26,Business,Full-Time,5.1,90.4,75.7,66.0,Pass
+SYN-STU-2069,2025-05-28,Mathematics,Full-Time,15.6,72.8,77.6,75.4,Pass
+SYN-STU-2070,2025-05-30,Mathematics,Part-Time,10.2,100.0,71.0,69.2,Pass
+SYN-STU-2071,2025-06-01,Data Science,Full-Time,16.9,77.5,76.2,72.5,Pass
+SYN-STU-2072,2025-06-03,Business,Full-Time,14.2,82.7,86.6,71.6,Pass
+SYN-STU-2073,2025-06-05,Data Science,Part-Time,17.8,69.0,70.0,59.8,Fail
+SYN-STU-2074,2025-06-07,Business,Part-Time,19.9,99.1,100.0,93.4,Pass
+SYN-STU-2075,2025-06-09,Computer Science,Online,15.0,93.2,84.4,80.7,Pass
+SYN-STU-2076,2025-06-11,Computer Science,Full-Time,19.7,85.0,81.9,75.0,Pass
+SYN-STU-2077,2025-06-13,Business,Full-Time,2.3,,55.4,47.4,Fail
+SYN-STU-2078,2025-06-15,Data Science,Online,22.0,84.1,86.0,85.9,Pass
+SYN-STU-2079,2025-06-17,Data Science,Full-Time,15.9,70.8,84.5,65.6,Pass
+SYN-STU-2080,2025-06-19,Business,Full-Time,19.4,96.6,96.5,87.2,Pass
+SYN-STU-2081,2025-06-21,Computer Science,Full-Time,7.9,90.1,63.2,63.7,Pass
+SYN-STU-2082,2025-06-23,Mathematics,Full-Time,9.8,83.0,71.7,68.5,Pass
+SYN-STU-2083,2025-06-25,Data Science,Online,14.7,57.6,68.4,57.8,Fail
+SYN-STU-2084,2025-06-27,Computer Science,Part-Time,13.9,72.2,84.6,75.7,Pass
+SYN-STU-2085,2025-06-29,Business,Part-Time,15.4,88.9,75.9,80.3,Pass
+SYN-STU-2086,2025-07-01,Computer Science,Full-Time,19.4,94.1,100.0,97.0,Pass
+SYN-STU-2087,2025-07-03,Computer Science,Full-Time,5.2,93.1,70.3,63.4,Pass
+SYN-STU-2088,2025-07-05,Mathematics,Full-Time,18.9,66.1,75.3,70.6,Pass
+SYN-STU-2089,2025-07-07,Business,Full-Time,14.0,85.0,76.7,70.3,Pass
+SYN-STU-2090,2025-07-09,Computer Science,Full-Time,68.0,92.2,76.7,76.5,Pass
+SYN-STU-2091,2025-07-11,Mathematics,Full-Time,6.6,65.4,56.5,52.4,Fail
+SYN-STU-2092,2025-07-13,Mathematics,Full-Time,16.5,81.9,84.1,82.3,Pass
+SYN-STU-2093,2025-07-15,Business,Full-Time,2.0,84.7,55.9,51.8,Fail
+SYN-STU-2094,2025-07-17,Computer Science,Part-Time,17.2,79.0,70.6,75.8,Pass
+SYN-STU-2095,2025-07-19,Business,Full-Time,6.5,63.5,61.2,54.0,Fail
+SYN-STU-2096,2025-07-21,Mathematics,Full-Time,14.3,78.7,68.5,71.8,Pass
+SYN-STU-2097,2025-07-23,Business,Part-Time,13.4,78.7,73.5,74.2,Pass
+SYN-STU-2098,2025-07-25,Data Science,Part-Time,19.8,80.5,82.4,76.8,Pass
+SYN-STU-2099,2025-07-27,Business,Part-Time,13.1,76.4,71.7,59.0,Fail
+SYN-STU-2100,2025-07-29,Mathematics,Full-Time,10.5,77.6,85.5,81.3,Pass
+SYN-STU-2101,2025-07-31,Computer Science,Part-Time,11.5,81.6,76.5,71.7,Pass
+SYN-STU-2102,2025-08-02,Business,Full-Time,,86.4,92.0,79.4,Pass
+SYN-STU-2103,2025-08-04,Business,Full-Time,16.7,79.0,72.3,68.6,Pass
+SYN-STU-2104,2025-08-06,Data Science,Full-Time,12.1,77.9,72.0,71.5,Pass
+SYN-STU-2105,2025-08-08,Mathematics,Full-Time,12.8,82.9,79.7,72.2,Pass
+SYN-STU-2106,2025-08-10,Data Science,Full-Time,6.2,62.8,56.7,48.0,Fail
+SYN-STU-2107,2025-08-12,Mathematics,Full-Time,15.9,86.8,89.5,89.6,Pass
+SYN-STU-2108,2025-08-14,Business,Part-Time,5.2,82.0,59.9,50.4,Fail
+SYN-STU-2109,2025-08-16,Business,Full-Time,17.8,82.4,83.8,76.2,Pass
+SYN-STU-2110,2025-08-18,Computer Science,Full-Time,14.6,91.6,80.1,78.4,Pass
+SYN-STU-2111,2025-08-20,Business,Full-Time,25.9,62.5,92.3,89.8,Pass
+SYN-STU-2112,2025-08-22,Data Science,Full-Time,8.5,62.3,62.2,58.0,Fail
+SYN-STU-2113,2025-08-24,Mathematics,Full-Time,13.5,84.7,78.4,78.5,Pass
+SYN-STU-2114,2025-08-26,Business,Full-Time,23.0,81.9,91.5,90.0,Pass
+SYN-STU-2115,2025-08-28,Data Science,Full-Time,20.0,83.7,84.7,85.4,Pass
+SYN-STU-2116,2025-08-30,Data Science,Part-Time,10.5,77.4,76.4,67.2,Pass
+SYN-STU-2117,2025-09-01,Data Science,Online,15.1,88.6,84.9,80.1,Pass
+SYN-STU-2118,2025-09-03,Business,Full-Time,14.0,91.3,82.2,78.4,Pass
+SYN-STU-2119,2025-09-05,Data Science,Part-Time,15.4,86.8,80.8,78.5,Pass
+SYN-STU-2120,2025-09-07,Data Science,Online,10.5,79.4,78.8,74.1,Pass
+SYN-STU-2121,2025-09-09,Data Science,Online,13.6,60.9,71.6,67.8,Pass
+SYN-STU-2122,2025-09-11,Computer Science,Part-Time,6.0,89.7,68.8,63.2,Pass
+SYN-STU-2123,2025-09-13,Data Science,Online,14.7,94.2,85.2,76.8,Pass
+SYN-STU-2124,2025-09-15,Computer Science,Online,16.3,88.4,95.3,86.9,Pass
+SYN-STU-2125,2025-09-17,Computer Science,Part-Time,12.9,73.2,67.6,64.8,Pass
+SYN-STU-2126,2025-09-19,Mathematics,Full-Time,5.9,88.7,74.8,66.9,Pass
+SYN-STU-2127,2025-09-21,Computer Science,Full-Time,18.9,90.6,78.2,91.0,Pass
+SYN-STU-2128,2025-09-23,Mathematics,Full-Time,15.8,97.6,88.5,81.7,Pass
+SYN-STU-2129,2025-09-25,Business,Full-Time,10.4,73.2,81.5,72.4,Pass
+SYN-STU-2130,2025-09-27,Mathematics,Full-Time,12.6,79.7,80.1,78.3,Pass
+SYN-STU-2131,2025-09-29,Data Science,Full-Time,6.5,89.5,72.3,65.8,Pass
+SYN-STU-2132,2025-10-01,Computer Science,Full-Time,8.9,82.6,69.3,76.0,Pass
+SYN-STU-2133,2025-10-03,Business,Full-Time,11.3,70.8,72.8,63.9,Pass
+SYN-STU-2134,2025-10-05,Business,Part-Time,20.1,86.1,88.5,87.3,Pass
+SYN-STU-2135,2025-10-07,Mathematics,Full-Time,10.8,87.8,72.3,64.8,Pass
+SYN-STU-2136,2025-10-09,Computer Science,Full-Time,17.2,82.9,83.1,77.7,Pass
+SYN-STU-2137,2025-10-11,Computer Science,Part-Time,11.3,84.2,77.8,72.7,Pass
+SYN-STU-2138,2025-10-13,Data Science,Part-Time,15.2,79.4,76.3,77.3,Pass
+SYN-STU-2139,2025-10-15,Computer Science,Online,13.3,96.8,78.5,78.0,Pass
+SYN-STU-2140,2025-10-17,Business,Online,18.4,73.0,75.4,80.4,Pass
+SYN-STU-2141,2025-10-19,Computer Science,Online,11.3,76.1,76.6,68.6,Pass
+SYN-STU-2142,2025-10-21,Data Science,Full-Time,6.1,82.1,71.7,61.3,Pass
+SYN-STU-2143,2025-10-23,Business,Full-Time,7.1,90.8,73.9,80.5,Pass
+SYN-STU-2144,2025-10-25,Business,Full-Time,11.3,67.0,77.3,69.4,Pass
+SYN-STU-2145,2025-10-27,Computer Science,Part-Time,7.8,68.9,67.5,55.7,Fail
+SYN-STU-2146,2025-10-29,Data Science,Online,16.1,61.6,79.2,68.1,Pass
+SYN-STU-2147,2025-10-31,Mathematics,Full-Time,11.7,82.3,78.5,67.1,Pass
+SYN-STU-2148,2025-11-02,Mathematics,Full-Time,25.9,70.8,93.2,94.8,Pass
+SYN-STU-2149,2025-11-04,Business,Full-Time,5.3,78.2,63.0,54.8,Fail
+SYN-STU-2007,2025-01-24,Computer Science,Online,10.4,77.5,72.3,65.7,Pass
+SYN-STU-2033,2025-03-17,Data Science,Full-Time,16.8,79.9,80.6,80.3,Pass

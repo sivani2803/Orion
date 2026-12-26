@@ -1,0 +1,36 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Python caches & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Runtime storage & artifacts
+storage/uploads/*
+storage/processed/*
+storage/reports/*
+storage/models/*
+!storage/uploads/.gitkeep
+!storage/processed/.gitkeep
+!storage/reports/.gitkeep
+!storage/models/.gitkeep
+
+# Logs & OS artifacts
+*.log
+logs/
+.DS_Store
+Thumbs.db

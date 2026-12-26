@@ -1,24 +1,36 @@
+# Git backup
+.git-root-backup/
+
+# Python
 .venv/
 venv/
 __pycache__/
 *.pyc
 .pytest_cache/
 
+# React
+node_modules/
+dist/
+.vite/
+coverage/
+
+# Secrets
 .env
 .env.*
 !.env.example
 
+# Database
 *.db
 *.db-shm
 *.db-wal
 *.sqlite3
 
+# Generated files
 storage/uploads/
 storage/processed/
 storage/reports/
 storage/models/
 
-node_modules/
-dist/
+# IDE
 .vscode/
 .idea/
