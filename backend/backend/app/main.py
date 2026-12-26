@@ -85,11 +85,16 @@ def create_app() -> FastAPI:
         timeout_seconds=settings.REQUEST_TIMEOUT_SECONDS,
     )
 
-    # Allowed React frontend origins
+    # Allowed production and local React frontend origins
     allowed_origins = list(
         dict.fromkeys(
             [
                 *settings.cors_origins_list,
+
+                # Production Vercel frontend
+                "https://orion-ai-neon.vercel.app",
+
+                # Local development
                 "http://localhost:5173",
                 "http://127.0.0.1:5173",
                 "http://localhost:5174",
@@ -97,6 +102,15 @@ def create_app() -> FastAPI:
                 "http://localhost:3000",
                 "http://127.0.0.1:3000",
             ]
+        )
+    )
+
+    # Normalize configured origins
+    allowed_origins = list(
+        dict.fromkeys(
+            origin.strip().rstrip("/")
+            for origin in allowed_origins
+            if origin.strip()
         )
     )
 
