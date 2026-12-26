@@ -1,11 +1,11 @@
 import React, { useCallback, useState } from 'react';
 import { useDropzone } from 'react-dropzone';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
-  Database,
   Download,
   FileSpreadsheet,
   Grid2x2,
@@ -17,13 +17,13 @@ import {
   UploadCloud,
 } from 'lucide-react';
 import { toast } from 'sonner';
-import { PageTransition } from '@/components/animations/MotionPrimitives';
+import { CountUpNumber, PageTransition } from '@/components/animations/MotionPrimitives';
 import { Badge, ConfirmDialog, EmptyState, ErrorBanner, PageHeader } from '@/components/ui/Primitives';
 import { useActiveDataset } from '@/hooks/useDatasets';
 import { datasetService } from '@/services/datasetService';
 import { extractApiError } from '@/services/apiClient';
 import { useWorkspaceStore } from '@/stores/workspaceStore';
-import type { Dataset } from '@/types/api';
+import type { Dataset, DatasetDetail } from '@/types/api';
 import {
   formatBytes,
   formatDateTime,
@@ -31,6 +31,7 @@ import {
   safeCellDisplay,
   SAMPLE_DATASETS,
 } from '@/utils/format';
+import datasetStudioImg from '@/assets/images/dataset-studio.webp';
 
 export const DatasetStudio: React.FC = () => {
   const queryClient = useQueryClient();
@@ -41,10 +42,12 @@ export const DatasetStudio: React.FC = () => {
   const [search, setSearch] = useState(globalSearch);
   const [sortBy, setSortBy] = useState<'newest' | 'name' | 'rows' | 'quality'>('newest');
   const [uploadProgress, setUploadProgress] = useState<number | null>(null);
+  const [pendingFilename, setPendingFilename] = useState<string | null>(null);
+  const [uploadError, setUploadError] = useState<string | null>(null);
+  const [justUploaded, setJustUploaded] = useState<DatasetDetail | null>(null);
   const [loadingSample, setLoadingSample] = useState<string | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<Dataset | null>(null);
 
-  // Preview state
   const [previewPage, setPreviewPage] = useState(1);
   const [previewSearch, setPreviewSearch] = useState('');
   const [previewSort, setPreviewSort] = useState<{ column: string; order: 'asc' | 'desc' } | null>(null);
@@ -70,21 +73,29 @@ export const DatasetStudio: React.FC = () => {
   });
 
   const uploadMutation = useMutation({
-    mutationFn: ({ file, name, description }: { file: File; name?: string; description?: string }) =>
-      datasetService.upload(file, {
+    mutationFn: ({ file, name, description }: { file: File; name?: string; description?: string }) => {
+      setUploadError(null);
+      setPendingFilename(file.name);
+      return datasetService.upload(file, {
         name,
         description,
         onProgress: (pct) => setUploadProgress(pct),
-      }),
+      });
+    },
     onSuccess: (created) => {
       setUploadProgress(null);
+      setPendingFilename(null);
+      setJustUploaded(created);
       queryClient.invalidateQueries({ queryKey: ['datasets'] });
       setActiveDataset(created.id, created.current_version_id);
       toast.success(`Uploaded "${created.name}" (${created.row_count} rows, quality ${created.quality_score.toFixed(1)}%)`);
     },
     onError: (err) => {
       setUploadProgress(null);
-      toast.error(extractApiError(err, 'Dataset upload failed.'));
+      setPendingFilename(null);
+      const msg = extractApiError(err, 'Dataset upload failed.');
+      setUploadError(msg);
+      toast.error(msg);
     },
   });
 
@@ -122,7 +133,9 @@ export const DatasetStudio: React.FC = () => {
       'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet': ['.xlsx'],
     },
     onDropRejected: () => {
-      toast.error('Please upload a valid .csv, .xlsx, .json, or .tsv file (max 20 MB).');
+      const msg = 'Please upload a valid .csv, .xlsx, .json, or .tsv file (max 20 MB).';
+      setUploadError(msg);
+      toast.error(msg);
     },
   });
 
@@ -170,41 +183,106 @@ export const DatasetStudio: React.FC = () => {
         badge={`${datasets.length} dataset${datasets.length === 1 ? '' : 's'}`}
       />
 
-      {/* Upload Dropzone */}
-      <div
-        {...getRootProps()}
-        className={`orion-card cursor-pointer border-2 border-dashed p-7 text-center transition-all ${
-          isDragActive
-            ? 'border-indigo-electric bg-indigo-50/70 dark:bg-indigo-950/40 scale-[1.005]'
-            : 'border-indigo-200/80 hover:border-indigo-electric/60 dark:border-indigo-800/60'
-        }`}
-      >
-        <input {...getInputProps()} aria-label="Upload dataset file" />
-        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-cosmic dark:bg-indigo-950/70 dark:text-indigo-300">
-          {uploadMutation.isPending ? (
-            <Loader2 className="h-6 w-6 animate-spin" />
-          ) : (
-            <UploadCloud className="h-6 w-6" />
-          )}
-        </div>
-        <h2 className="mt-3 font-display text-base font-semibold text-ink">
-          {isDragActive ? 'Drop your file to analyze' : 'Drag & drop a dataset, or click to browse'}
-        </h2>
-        <p className="mt-1 text-xs text-ink-muted">
-          Supports CSV, XLSX, JSON, and TSV up to 20 MB • Original v1 is preserved immutably
-        </p>
+      {/* Editorial Upload Studio */}
+      <div className="orion-card overflow-hidden">
+        <div className="grid lg:grid-cols-12">
+          <div
+            {...getRootProps()}
+            className={`cursor-pointer p-7 text-center transition-all lg:col-span-8 flex flex-col items-center justify-center border-b lg:border-b-0 lg:border-r border-dashed ${
+              isDragActive
+                ? 'border-indigo-electric bg-indigo-50/75 dark:bg-indigo-950/40'
+                : 'border-indigo-200/80 hover:bg-surface-muted/35 dark:border-indigo-800/60'
+            }`}
+          >
+            <input {...getInputProps()} aria-label="Upload dataset file" />
+            <motion.div
+              animate={isDragActive ? { scale: 1.12, y: -4 } : { scale: 1, y: 0 }}
+              transition={{ type: 'spring', stiffness: 360, damping: 22 }}
+              className="flex h-14 w-14 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-cosmic dark:bg-indigo-950/70 dark:text-indigo-300 shadow-soft"
+            >
+              {uploadMutation.isPending ? (
+                <Loader2 className="h-6 w-6 animate-spin" />
+              ) : (
+                <UploadCloud className="h-6 w-6" />
+              )}
+            </motion.div>
+            <h2 className="mt-3.5 font-display text-lg font-semibold text-ink">
+              {isDragActive
+                ? 'Release to ingest & profile'
+                : pendingFilename
+                ? `Ingesting ${pendingFilename}…`
+                : 'Drag & drop a dataset, or click to browse'}
+            </h2>
+            <p className="mt-1 text-xs text-ink-muted">
+              Supports CSV, XLSX, JSON, and TSV up to 20 MB • Original v1 is preserved immutably
+            </p>
 
-        {uploadProgress !== null && (
-          <div className="mx-auto mt-4 max-w-sm">
-            <div className="h-2 overflow-hidden rounded-full bg-surface-muted">
-              <div
-                className="h-full rounded-full bg-gradient-to-r from-indigo-cosmic to-emerald-orion transition-all duration-200"
-                style={{ width: `${uploadProgress}%` }}
-              />
-            </div>
-            <p className="mt-1 font-mono text-[11px] text-ink-muted">Uploading & profiling… {uploadProgress}%</p>
+            {uploadProgress !== null && (
+              <div className="mt-5 w-full max-w-sm">
+                <div className="h-2 overflow-hidden rounded-full bg-surface-muted">
+                  <motion.div
+                    initial={{ width: 0 }}
+                    animate={{ width: `${uploadProgress}%` }}
+                    className="h-full rounded-full bg-gradient-to-r from-indigo-cosmic to-teal-muted"
+                  />
+                </div>
+                <p className="mt-1.5 font-mono text-[11px] text-ink-muted">
+                  Uploading & profiling… {uploadProgress}%
+                </p>
+              </div>
+            )}
+
+            <AnimatePresence>
+              {uploadError && (
+                <motion.div
+                  initial={{ opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0 }}
+                  className="mt-4 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2 text-xs text-rose-700 dark:border-rose-900/60 dark:bg-rose-950/40 dark:text-rose-300"
+                >
+                  {uploadError}
+                </motion.div>
+              )}
+            </AnimatePresence>
+
+            <AnimatePresence>
+              {justUploaded && !uploadMutation.isPending && (
+                <motion.div
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0 }}
+                  className="mt-5 flex flex-wrap items-center justify-center gap-4 rounded-xl border border-teal-muted/30 bg-teal-50/60 px-4 py-2.5 text-xs dark:bg-teal-950/30"
+                >
+                  <span className="inline-flex items-center gap-1.5 font-semibold text-teal-700 dark:text-teal-300">
+                    <CheckCircle2 className="h-4 w-4" />
+                    {justUploaded.name} ready
+                  </span>
+                  <span className="font-mono text-ink-secondary">
+                    <CountUpNumber value={justUploaded.row_count} /> rows ·{' '}
+                    <CountUpNumber value={justUploaded.column_count} /> cols
+                  </span>
+                </motion.div>
+              )}
+            </AnimatePresence>
           </div>
-        )}
+
+          <div className="relative hidden lg:col-span-4 lg:block">
+            <img
+              src={datasetStudioImg}
+              alt="Data analyst importing and exploring datasets"
+              className="h-full max-h-[260px] w-full object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-midnight/75 via-midnight/20 to-transparent" />
+            <div className="absolute bottom-4 left-4 right-4 text-white">
+              <p className="text-xs font-semibold uppercase tracking-wider text-teal-300">
+                Automated Profiling
+              </p>
+              <p className="mt-0.5 text-xs text-white/90">
+                Instant semantic types, missingness detection, and immutable v1 snapshots.
+              </p>
+            </div>
+          </div>
+        </div>
       </div>
 
       {/* Built-in Synthetic Sample Datasets */}
@@ -221,7 +299,7 @@ export const DatasetStudio: React.FC = () => {
               type="button"
               disabled={loadingSample !== null}
               onClick={() => handleLoadSample(s)}
-              className="orion-card orion-card-hover flex flex-col items-start p-3.5 text-left disabled:opacity-60"
+              className="orion-card orion-card-hover flex flex-col items-start p-3.5 text-left disabled:opacity-60 active:scale-[0.99]"
             >
               <Badge variant="lavender" className="text-[10px]">
                 {s.category}
@@ -292,7 +370,7 @@ export const DatasetStudio: React.FC = () => {
         <ErrorBanner message={extractApiError(listQuery.error)} onRetry={() => listQuery.refetch()} />
       ) : filteredDatasets.length === 0 ? (
         <EmptyState
-          icon={<Database className="h-6 w-6" />}
+          illustration="datasets"
           title="No matching datasets"
           description="Upload a file above or click any quick-start sample dataset to begin."
         />
@@ -301,7 +379,8 @@ export const DatasetStudio: React.FC = () => {
           {filteredDatasets.map((ds) => {
             const isSelected = ds.id === activeDatasetId;
             return (
-              <div
+              <motion.div
+                layout
                 key={ds.id}
                 onClick={() => {
                   setActiveDataset(ds.id, ds.current_version_id);
@@ -365,7 +444,7 @@ export const DatasetStudio: React.FC = () => {
                     </button>
                   </div>
                 </div>
-              </div>
+              </motion.div>
             );
           })}
         </div>
@@ -433,7 +512,6 @@ export const DatasetStudio: React.FC = () => {
       {/* Active Dataset Schema & Data Preview */}
       {activeDatasetId !== null && (
         <div className="space-y-6">
-          {/* Schema Profiling */}
           <div className="orion-card p-6">
             <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
               <div>
@@ -503,7 +581,6 @@ export const DatasetStudio: React.FC = () => {
             ) : null}
           </div>
 
-          {/* Interactive Paginated Data Preview */}
           <div className="orion-card p-6">
             <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div>

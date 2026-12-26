@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowRight,
   CheckCircle2,
@@ -11,16 +12,16 @@ import {
   Plus,
   Sparkles,
   Trash2,
-  Wand2,
 } from 'lucide-react';
 import { toast } from 'sonner';
-import { PageTransition } from '@/components/animations/MotionPrimitives';
+import { CountUpNumber, PageTransition } from '@/components/animations/MotionPrimitives';
 import { Badge, EmptyState, PageHeader } from '@/components/ui/Primitives';
 import { useActiveDataset } from '@/hooks/useDatasets';
 import { cleaningService, datasetService } from '@/services/datasetService';
 import { extractApiError } from '@/services/apiClient';
 import type { CleaningOpType, CleaningOperation, CleaningPreviewResponse } from '@/types/api';
 import { formatDateTime, safeCellDisplay } from '@/utils/format';
+import dataCleaningImg from '@/assets/images/data-cleaning.webp';
 
 const CLEANING_OPS: { op: CleaningOpType; label: string; desc: string }[] = [
   { op: 'remove_duplicates', label: 'Remove Duplicates', desc: 'Drop exact duplicate rows' },
@@ -101,7 +102,7 @@ export const DataCleaning: React.FC = () => {
       <PageTransition>
         <PageHeader title="Data Cleaning Studio" />
         <EmptyState
-          icon={<Wand2 className="h-6 w-6" />}
+          imageSrc={dataCleaningImg}
           title="Select a dataset to start cleaning"
           description="Upload or choose a dataset in Dataset Studio to build a versioned preprocessing pipeline."
           action={
@@ -144,6 +145,40 @@ export const DataCleaning: React.FC = () => {
         }
       />
 
+      {/* Visual Transformation Pipeline Banner */}
+      <div className="orion-card overflow-hidden">
+        <div className="grid items-center lg:grid-cols-12">
+          <div className="p-6 lg:col-span-7">
+            <Badge variant="teal">Versioned Transformation Pipeline</Badge>
+            <h2 className="mt-2.5 font-display text-lg font-semibold text-ink">
+              Original Condition → Previewed Delta → Clean Snapshot
+            </h2>
+            <p className="mt-1 text-xs leading-relaxed text-ink-secondary">
+              Every operation runs as a verifiable dry-run first. Metrics and sample rows update only from real FastAPI computation results.
+            </p>
+            <div className="mt-4 flex flex-wrap items-center gap-3 text-xs">
+              <span className="rounded-lg bg-surface-muted px-3 py-1.5 font-mono text-ink">
+                Rows: {activeDataset?.row_count.toLocaleString()}
+              </span>
+              <span className="rounded-lg bg-surface-muted px-3 py-1.5 font-mono text-ink">
+                Cols: {activeDataset?.column_count}
+              </span>
+              <span className="rounded-lg bg-teal-50 px-3 py-1.5 font-mono text-teal-700 dark:bg-teal-950/40 dark:text-teal-300">
+                Quality: {activeDataset?.quality_score.toFixed(1)}%
+              </span>
+            </div>
+          </div>
+          <div className="relative hidden h-44 lg:col-span-5 lg:block">
+            <img
+              src={dataCleaningImg}
+              alt="Disorganized documents transforming into structured data blocks"
+              className="h-full w-full object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-surface via-surface/20 to-transparent" />
+          </div>
+        </div>
+      </div>
+
       {/* Automated Recommendations */}
       {(recsQuery.data?.length ?? 0) > 0 && (
         <div className="orion-card p-5">
@@ -156,7 +191,7 @@ export const DataCleaning: React.FC = () => {
               const opName = (rec.op || rec.operation || '') as CleaningOpType;
               const isValidOp = CLEANING_OPS.some((o) => o.op === opName);
               return (
-                <div key={idx} className="flex flex-col justify-between rounded-xl border border-line bg-surface-muted/40 p-3.5">
+                <div key={idx} className="flex flex-col justify-between rounded-xl border border-line bg-surface-muted/40 p-3.5 transition hover:border-indigo-electric/35">
                   <div>
                     <div className="flex items-center justify-between gap-2">
                       <span className="text-xs font-semibold text-ink">
@@ -190,7 +225,6 @@ export const DataCleaning: React.FC = () => {
 
       {/* Pipeline Builder Grid */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        {/* Step Configurator */}
         <div className="orion-card p-6 lg:col-span-5 space-y-4">
           <h2 className="font-display text-lg font-semibold text-ink">Add Transformation Step</h2>
           <div>
@@ -270,35 +304,42 @@ export const DataCleaning: React.FC = () => {
               </div>
             ) : (
               <div className="space-y-2.5">
-                {pipeline.map((step, idx) => (
-                  <div
-                    key={idx}
-                    className="flex items-center justify-between gap-3 rounded-xl border border-line bg-surface-muted/40 px-4 py-3"
-                  >
-                    <div className="flex items-center gap-3 min-w-0">
-                      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-indigo-cosmic text-[11px] font-bold text-white">
-                        {idx + 1}
-                      </span>
-                      <div className="min-w-0">
-                        <p className="text-sm font-medium text-ink">{step.op.replace(/_/g, ' ')}</p>
-                        <p className="truncate font-mono text-[11px] text-ink-muted">
-                          {step.columns && step.columns.length > 0 ? step.columns.join(', ') : 'All applicable columns'}
-                        </p>
-                      </div>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setPipeline((prev) => prev.filter((_, i) => i !== idx));
-                        setPreview(null);
-                      }}
-                      className="rounded-lg p-1.5 text-ink-muted hover:text-rose-600"
-                      aria-label="Remove step"
+                <AnimatePresence initial={false}>
+                  {pipeline.map((step, idx) => (
+                    <motion.div
+                      layout
+                      key={`${step.op}-${idx}`}
+                      initial={{ opacity: 0, x: -12 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      exit={{ opacity: 0, x: 12 }}
+                      transition={{ duration: 0.2 }}
+                      className="flex items-center justify-between gap-3 rounded-xl border border-line bg-surface-muted/40 px-4 py-3"
                     >
-                      <Trash2 className="h-4 w-4" />
-                    </button>
-                  </div>
-                ))}
+                      <div className="flex items-center gap-3 min-w-0">
+                        <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-indigo-cosmic text-[11px] font-bold text-white">
+                          {idx + 1}
+                        </span>
+                        <div className="min-w-0">
+                          <p className="text-sm font-medium text-ink capitalize">{step.op.replace(/_/g, ' ')}</p>
+                          <p className="truncate font-mono text-[11px] text-ink-muted">
+                            {step.columns && step.columns.length > 0 ? step.columns.join(', ') : 'All applicable columns'}
+                          </p>
+                        </div>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setPipeline((prev) => prev.filter((_, i) => i !== idx));
+                          setPreview(null);
+                        }}
+                        className="rounded-lg p-1.5 text-ink-muted hover:text-rose-600"
+                        aria-label="Remove step"
+                      >
+                        <Trash2 className="h-4 w-4" />
+                      </button>
+                    </motion.div>
+                  ))}
+                </AnimatePresence>
               </div>
             )}
           </div>
@@ -335,89 +376,100 @@ export const DataCleaning: React.FC = () => {
         </div>
       </div>
 
-      {/* Before / After Preview */}
-      {preview && (
-        <div className="orion-card p-6 space-y-5 border-emerald-orion/35">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="font-display text-lg font-semibold text-ink">Before vs. After Preview</h2>
-            <Badge variant="emerald">Unsaved dry run</Badge>
-          </div>
+      {/* Before / After Preview (Animated only after real backend results) */}
+      <AnimatePresence>
+        {preview && (
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.3 }}
+            className="orion-card p-6 space-y-5 border-teal-muted/40"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="font-display text-lg font-semibold text-ink">Before vs. After Preview</h2>
+              <Badge variant="teal">Verified dry run</Badge>
+            </div>
 
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-            <div className="rounded-xl bg-surface-muted/50 p-4">
-              <p className="text-xs text-ink-muted">Row Count</p>
-              <p className="mt-1 flex items-center gap-2 font-mono text-lg font-bold text-ink">
-                {preview.rows_before} <ArrowRight className="h-4 w-4 text-ink-muted" /> {preview.rows_after}
-              </p>
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+              <div className="rounded-xl bg-surface-muted/50 p-4">
+                <p className="text-xs text-ink-muted">Row Count</p>
+                <p className="mt-1 flex items-center gap-2 font-mono text-lg font-bold text-ink">
+                  {preview.rows_before} <ArrowRight className="h-4 w-4 text-ink-muted" />{' '}
+                  <CountUpNumber value={preview.rows_after} />
+                </p>
+              </div>
+              <div className="rounded-xl bg-surface-muted/50 p-4">
+                <p className="text-xs text-ink-muted">Columns</p>
+                <p className="mt-1 flex items-center gap-2 font-mono text-lg font-bold text-ink">
+                  {preview.columns_before} <ArrowRight className="h-4 w-4 text-ink-muted" />{' '}
+                  <CountUpNumber value={preview.columns_after} />
+                </p>
+              </div>
+              <div className="rounded-xl bg-teal-50/70 dark:bg-teal-950/30 p-4">
+                <p className="text-xs text-teal-700 dark:text-teal-300">Quality Score</p>
+                <p className="mt-1 flex items-center gap-2 font-mono text-lg font-bold text-teal-700 dark:text-teal-300">
+                  {preview.quality_score_before.toFixed(1)}% <ArrowRight className="h-4 w-4" />{' '}
+                  <CountUpNumber value={preview.quality_score_after} decimals={1} suffix="%" />
+                </p>
+              </div>
             </div>
-            <div className="rounded-xl bg-surface-muted/50 p-4">
-              <p className="text-xs text-ink-muted">Columns</p>
-              <p className="mt-1 flex items-center gap-2 font-mono text-lg font-bold text-ink">
-                {preview.columns_before} <ArrowRight className="h-4 w-4 text-ink-muted" /> {preview.columns_after}
-              </p>
-            </div>
-            <div className="rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 p-4">
-              <p className="text-xs text-emerald-700 dark:text-emerald-300">Quality Score</p>
-              <p className="mt-1 flex items-center gap-2 font-mono text-lg font-bold text-emerald-700 dark:text-emerald-300">
-                {preview.quality_score_before.toFixed(1)}% <ArrowRight className="h-4 w-4" /> {preview.quality_score_after.toFixed(1)}%
-              </p>
-            </div>
-          </div>
 
-          <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
-            <div>
-              <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-ink-muted">Before (Sample)</p>
-              <div className="overflow-x-auto rounded-xl border border-line">
-                <table className="w-full text-left text-[11px]">
-                  <thead className="bg-surface-muted/70">
-                    <tr>
-                      {Object.keys(preview.sample_rows_before[0] || {}).slice(0, 6).map((k) => (
-                        <th key={k} className="px-2.5 py-2 font-mono font-medium">{k}</th>
-                      ))}
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-line">
-                    {preview.sample_rows_before.slice(0, 5).map((r, i) => (
-                      <tr key={i}>
+            <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
+              <div>
+                <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-ink-muted">Before (Sample)</p>
+                <div className="overflow-x-auto rounded-xl border border-line">
+                  <table className="w-full text-left text-[11px]">
+                    <thead className="bg-surface-muted/70">
+                      <tr>
                         {Object.keys(preview.sample_rows_before[0] || {}).slice(0, 6).map((k) => (
-                          <td key={k} className="whitespace-nowrap px-2.5 py-1.5 font-mono text-ink-secondary">
-                            {safeCellDisplay(r[k])}
-                          </td>
+                          <th key={k} className="px-2.5 py-2 font-mono font-medium">{k}</th>
                         ))}
                       </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </div>
-            <div>
-              <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">After (Sample)</p>
-              <div className="overflow-x-auto rounded-xl border border-emerald-200 dark:border-emerald-900/50">
-                <table className="w-full text-left text-[11px]">
-                  <thead className="bg-emerald-50/70 dark:bg-emerald-950/30">
-                    <tr>
-                      {Object.keys(preview.sample_rows_after[0] || {}).slice(0, 6).map((k) => (
-                        <th key={k} className="px-2.5 py-2 font-mono font-medium">{k}</th>
+                    </thead>
+                    <tbody className="divide-y divide-line">
+                      {preview.sample_rows_before.slice(0, 5).map((r, i) => (
+                        <tr key={i}>
+                          {Object.keys(preview.sample_rows_before[0] || {}).slice(0, 6).map((k) => (
+                            <td key={k} className="whitespace-nowrap px-2.5 py-1.5 font-mono text-ink-secondary">
+                              {safeCellDisplay(r[k])}
+                            </td>
+                          ))}
+                        </tr>
                       ))}
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-line">
-                    {preview.sample_rows_after.slice(0, 5).map((r, i) => (
-                      <tr key={i}>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <div>
+                <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-teal-700 dark:text-teal-400">After (Sample)</p>
+                <div className="overflow-x-auto rounded-xl border border-teal-200 dark:border-teal-900/50">
+                  <table className="w-full text-left text-[11px]">
+                    <thead className="bg-teal-50/70 dark:bg-teal-950/30">
+                      <tr>
                         {Object.keys(preview.sample_rows_after[0] || {}).slice(0, 6).map((k) => (
-                          <td key={k} className="whitespace-nowrap px-2.5 py-1.5 font-mono text-ink-secondary">
-                            {safeCellDisplay(r[k])}
-                          </td>
+                          <th key={k} className="px-2.5 py-2 font-mono font-medium">{k}</th>
                         ))}
                       </tr>
-                    ))}
-                  </tbody>
-                </table>
+                    </thead>
+                    <tbody className="divide-y divide-line">
+                      {preview.sample_rows_after.slice(0, 5).map((r, i) => (
+                        <tr key={i}>
+                          {Object.keys(preview.sample_rows_after[0] || {}).slice(0, 6).map((k) => (
+                            <td key={k} className="whitespace-nowrap px-2.5 py-1.5 font-mono text-ink-secondary">
+                              {safeCellDisplay(r[k])}
+                            </td>
+                          ))}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
               </div>
             </div>
-          </div>
-        </div>
-      )}
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* Transformation History */}
       <div className="orion-card p-6">
@@ -432,7 +484,7 @@ export const DataCleaning: React.FC = () => {
             {historyQuery.data!.map((h) => (
               <div key={h.id} className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line px-4 py-3 text-xs">
                 <div>
-                  <p className="font-medium text-ink">
+                  <p className="font-medium text-ink capitalize">
                     {h.operations_json.map((o) => o.op.replace(/_/g, ' ')).join(' → ')}
                   </p>
                   <p className="mt-0.5 text-ink-muted">

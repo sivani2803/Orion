@@ -5,6 +5,8 @@ import { BarChart3, Loader2, Sparkles } from 'lucide-react';
 import { toast } from 'sonner';
 import { PageTransition } from '@/components/animations/MotionPrimitives';
 import { Badge, EmptyState, ErrorBanner, PageHeader } from '@/components/ui/Primitives';
+import { ReadAloudButton } from '@/components/voice/ReadAloudButton';
+import { SynchronizedText } from '@/components/voice/SynchronizedText';
 import { OrionPlotlyChart } from '@/components/charts/OrionPlotlyChart';
 import { useActiveDataset } from '@/hooks/useDatasets';
 import { visualizationService } from '@/services/analyticsService';
@@ -264,12 +266,28 @@ export const VisualExplorer: React.FC = () => {
                       {currentViz.chart_type.replace('_', ' ')} • aggregation: {currentViz.aggregation_method}
                     </p>
                   </div>
+                  {currentViz.chart_explanation && (
+                    <ReadAloudButton
+                      title={currentViz.chart_title}
+                      text={`${currentViz.chart_explanation} ${(currentViz.key_observations || []).join(' ')}`}
+                      datasetId={activeDatasetId}
+                      datasetName={activeDataset?.name}
+                      sourceKey={`viz-${currentViz.id ?? currentViz.chart_title}`}
+                      variant="summary"
+                    />
+                  )}
                 </div>
                 <OrionPlotlyChart figure={currentViz.plotly_figure} height={420} title={currentViz.chart_title} />
                 {currentViz.chart_explanation && (
-                  <p className="mt-4 rounded-xl bg-surface-muted/55 p-3.5 text-xs leading-relaxed text-ink-secondary">
-                    {currentViz.chart_explanation}
-                  </p>
+                  <div className="mt-4 rounded-xl bg-surface-muted/55 p-3.5 text-xs text-ink-secondary">
+                    <SynchronizedText
+                      text={currentViz.chart_explanation}
+                      sourceKey={`viz-${currentViz.id ?? currentViz.chart_title}`}
+                      title={currentViz.chart_title}
+                      datasetId={activeDatasetId}
+                      datasetName={activeDataset?.name}
+                    />
+                  </div>
                 )}
                 {currentViz.key_observations?.length > 0 && (
                   <ul className="mt-3 list-disc space-y-1 pl-5 text-xs text-ink-secondary">

@@ -27,38 +27,20 @@ export const OrionLogo: React.FC<OrionLogoProps> = ({
           iconSize
         )}
         style={{
-          background: 'linear-gradient(135deg, #101828 0%, #312E81 58%, #4338CA 100%)',
+          background: 'linear-gradient(135deg, #101828 0%, #312E81 58%, #0D9488 100%)',
         }}
       >
         <svg viewBox="0 0 40 40" className="h-[78%] w-[78%]" fill="none" aria-hidden="true">
+          <rect x="8.5" y="21" width="5" height="10.5" rx="2" fill="#E0E7FF" fillOpacity="0.88" />
+          <rect x="17.5" y="14" width="5" height="17.5" rx="2" fill="#FFFFFF" />
+          <rect x="26.5" y="8.5" width="5" height="23" rx="2" fill="#5EEAD4" />
           <path
-            d="M11 7.5L29 10.5L23.5 19.5L16.5 19.5L11 7.5Z"
-            stroke="#C7D2FE"
-            strokeOpacity="0.72"
-            strokeWidth="1.4"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M16.5 19.5L9.5 32.5L30.5 31L23.5 19.5"
-            stroke="#A78BFA"
-            strokeOpacity="0.78"
-            strokeWidth="1.4"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M14.5 20.5L20 19.5L25.5 18.5"
-            stroke="#FFFFFF"
-            strokeOpacity="0.92"
-            strokeWidth="1.5"
+            d="M9 17.5C13.5 17.5 15.5 11.5 20 11.5C24.5 11.5 26 7.5 31 7.5"
+            stroke="#C4B5FD"
+            strokeWidth="1.65"
             strokeLinecap="round"
           />
-          <circle cx="11" cy="7.5" r="2.4" fill="#FFFFFF" />
-          <circle cx="29" cy="10.5" r="2" fill="#C4B5FD" />
-          <circle cx="14.5" cy="20.5" r="1.7" fill="#FFFFFF" />
-          <circle cx="20" cy="19.5" r="2.1" fill="#6366F1" stroke="#FFFFFF" strokeWidth="1" />
-          <circle cx="25.5" cy="18.5" r="1.7" fill="#FFFFFF" />
-          <circle cx="9.5" cy="32.5" r="2.2" fill="#10B981" />
-          <circle cx="30.5" cy="31" r="2" fill="#E0E7FF" />
+          <circle cx="31" cy="7.5" r="2" fill="#FFFFFF" />
         </svg>
       </div>
       {showWordmark && (

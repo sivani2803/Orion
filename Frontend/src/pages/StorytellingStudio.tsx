@@ -1,20 +1,24 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useMutation } from '@tanstack/react-query';
-import { BookOpenText, Check, Copy, FileText, Loader2, RefreshCw, Sparkles } from 'lucide-react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { Check, ChevronDown, Copy, FileText, Loader2, RefreshCw, Sparkles } from 'lucide-react';
 import { toast } from 'sonner';
-import { PageTransition } from '@/components/animations/MotionPrimitives';
+import { CountUpNumber, PageTransition, StaggerReveal } from '@/components/animations/MotionPrimitives';
 import { Badge, EmptyState, ErrorBanner, PageHeader } from '@/components/ui/Primitives';
+import { ReadAloudButton } from '@/components/voice/ReadAloudButton';
+import { SynchronizedText } from '@/components/voice/SynchronizedText';
 import { useActiveDataset } from '@/hooks/useDatasets';
 import { reportService, storytellingService } from '@/services/intelligenceService';
 import { extractApiError } from '@/services/apiClient';
 import type { DetailLevel, NarrativeStyle, StorytellingResponse } from '@/types/api';
 import { DETAIL_LEVELS, NARRATIVE_STYLES } from '@/utils/format';
+import landingHero from '@/assets/images/landing-hero.webp';
 
-const EPISTEMIC_BADGE: Record<string, 'indigo' | 'emerald' | 'lavender' | 'amber' | 'rose' | 'default'> = {
+const EPISTEMIC_BADGE: Record<string, 'indigo' | 'teal' | 'lavender' | 'amber' | 'rose' | 'default'> = {
   observation: 'indigo',
   interpretation: 'lavender',
-  prediction: 'emerald',
+  prediction: 'teal',
   recommendation: 'amber',
   limitation: 'rose',
   synthesis: 'default',
@@ -28,6 +32,7 @@ export const StorytellingStudio: React.FC = () => {
   const [focusTopic, setFocusTopic] = useState('');
   const [story, setStory] = useState<StorytellingResponse | null>(null);
   const [copied, setCopied] = useState(false);
+  const [expandedEvidence, setExpandedEvidence] = useState(false);
 
   const storyMutation = useMutation({
     mutationFn: () =>
@@ -72,7 +77,7 @@ export const StorytellingStudio: React.FC = () => {
       <PageTransition>
         <PageHeader title="Storytelling Studio" />
         <EmptyState
-          icon={<BookOpenText className="h-6 w-6" />}
+          illustration="storytelling"
           title="Select a dataset to craft its story"
           description="ORION transforms verified statistical findings into cohesive editorial narratives tailored to your audience."
           action={<Link to="/app/datasets" className="orion-btn-primary">Select Dataset</Link>}
@@ -85,10 +90,20 @@ export const StorytellingStudio: React.FC = () => {
     <PageTransition className="space-y-6">
       <PageHeader
         title="Storytelling Studio"
-        subtitle={`Turn verified findings from ${activeDataset?.name ?? 'dataset'} into an editorial data narrative.`}
+        subtitle={`Turn verified findings from ${activeDataset?.name ?? 'dataset'} into an editorial data publication.`}
         actions={
           story && (
             <>
+              <ReadAloudButton
+                title={story.title}
+                text={story.full_narrative || `${story.title}. ${story.executive_summary}`}
+                datasetId={activeDatasetId}
+                versionId={activeVersionId}
+                datasetName={activeDataset?.name}
+                sourceKey="storytelling-full"
+                variant="story"
+                enableBriefingMenu
+              />
               <button type="button" onClick={handleCopy} className="orion-btn-secondary">
                 {copied ? <Check className="h-4 w-4 text-emerald-orion" /> : <Copy className="h-4 w-4" />}
                 {copied ? 'Copied' : 'Copy Narrative'}
@@ -192,38 +207,148 @@ export const StorytellingStudio: React.FC = () => {
       )}
 
       {story && !storyMutation.isPending && (
-        <article className="mx-auto max-w-4xl space-y-6">
-          {/* Editorial Cover */}
-          <div className="orion-card p-8 sm:p-10 bg-orion-mesh">
-            <div className="flex flex-wrap items-center gap-2">
-              <Badge variant="indigo" className="capitalize">
-                {story.narrative_style.replace(/_/g, ' ')}
-              </Badge>
-              <Badge variant="default" className="capitalize">{story.detail_level}</Badge>
-              <Badge variant={story.used_ai_enhancement ? 'emerald' : 'amber'}>
-                {story.used_ai_enhancement ? `AI Enhanced (${story.model_name})` : 'Deterministic Narrative'}
-              </Badge>
+        <article className="mx-auto max-w-4xl space-y-8">
+          {/* Editorial Cover Publication Header */}
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4 }}
+            className="orion-card overflow-hidden"
+          >
+            <div className="relative h-48 sm:h-56">
+              <img
+                src={landingHero}
+                alt="Editorial analytical workspace"
+                className="h-full w-full object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-midnight/90 via-midnight/45 to-midnight/15" />
+              <div className="absolute bottom-5 left-6 right-6 flex flex-wrap items-center gap-2">
+                <Badge variant="indigo" className="capitalize">
+                  {story.narrative_style.replace(/_/g, ' ')}
+                </Badge>
+                <Badge variant="default" className="capitalize">{story.detail_level}</Badge>
+                <Badge variant={story.used_ai_enhancement ? 'teal' : 'amber'}>
+                  {story.used_ai_enhancement ? `AI Enhanced (${story.model_name})` : 'Deterministic Narrative'}
+                </Badge>
+              </div>
             </div>
-            <h2 className="mt-4 font-display text-3xl font-bold leading-tight text-ink sm:text-4xl">
-              {story.title}
-            </h2>
-            <p className="mt-4 text-base leading-relaxed text-ink-secondary">{story.executive_summary}</p>
-          </div>
 
-          {/* Epistemic Sections */}
-          <div className="space-y-4">
-            {story.sections.map((sec, idx) => (
-              <section key={idx} className="orion-card p-6 sm:p-8">
-                <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-                  <h3 className="font-display text-xl font-semibold text-ink">{sec.heading}</h3>
-                  <Badge variant={EPISTEMIC_BADGE[sec.epistemic_label] || 'default'} className="capitalize">
-                    {sec.epistemic_label}
-                  </Badge>
+            <div className="p-8 sm:p-10">
+              <h2 className="font-display text-3xl font-bold leading-tight text-ink sm:text-4xl">
+                {story.title}
+              </h2>
+              <SynchronizedText
+                text={story.executive_summary}
+                sourceKey="storytelling-exec"
+                title={`${story.title} — Executive Summary`}
+                datasetId={activeDatasetId}
+                datasetName={activeDataset?.name}
+                className="mt-4 text-base text-ink-secondary"
+              />
+
+              {/* Large Numerical Highlights Strip */}
+              {activeDataset && (
+                <div className="mt-7 grid grid-cols-3 gap-4 border-t border-line pt-6">
+                  <div>
+                    <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">Records Analyzed</p>
+                    <p className="mt-1 font-display text-2xl font-bold text-ink">
+                      <CountUpNumber value={activeDataset.row_count} />
+                    </p>
+                  </div>
+                  <div>
+                    <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">Variables</p>
+                    <p className="mt-1 font-display text-2xl font-bold text-ink">
+                      <CountUpNumber value={activeDataset.column_count} />
+                    </p>
+                  </div>
+                  <div>
+                    <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">Quality Score</p>
+                    <p className="mt-1 font-display text-2xl font-bold text-teal-muted">
+                      <CountUpNumber value={activeDataset.quality_score} decimals={1} suffix="%" />
+                    </p>
+                  </div>
                 </div>
-                <p className="whitespace-pre-line text-sm leading-7 text-ink-secondary">{sec.content}</p>
-              </section>
+              )}
+            </div>
+          </motion.div>
+
+          {/* Scroll-Linked Epistemic Narrative Sections */}
+          <div className="space-y-5">
+            {story.sections.map((sec, idx) => (
+              <StaggerReveal key={idx} delay={idx * 0.04}>
+                <section className="orion-card p-6 sm:p-8">
+                  <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex items-center gap-3">
+                      <span className="font-mono text-xs font-semibold text-indigo-cosmic dark:text-indigo-400">
+                        0{idx + 1}
+                      </span>
+                      <h3 className="font-display text-xl font-semibold text-ink">{sec.heading}</h3>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <ReadAloudButton
+                        variant="compact"
+                        title={sec.heading}
+                        text={sec.content}
+                        datasetId={activeDatasetId}
+                        datasetName={activeDataset?.name}
+                        sourceKey={`storytelling-sec-${idx}`}
+                      />
+                      <Badge variant={EPISTEMIC_BADGE[sec.epistemic_label] || 'default'} className="capitalize">
+                        {sec.epistemic_label}
+                      </Badge>
+                    </div>
+                  </div>
+                  <SynchronizedText
+                    text={sec.content}
+                    sourceKey={`storytelling-sec-${idx}`}
+                    title={sec.heading}
+                    datasetId={activeDatasetId}
+                    datasetName={activeDataset?.name}
+                    className="whitespace-pre-line text-sm leading-7 text-ink-secondary"
+                  />
+                </section>
+              </StaggerReveal>
             ))}
           </div>
+
+          {/* Expandable Supporting Evidence */}
+          {story.supporting_evidence.length > 0 && (
+            <div className="orion-card overflow-hidden">
+              <button
+                type="button"
+                onClick={() => setExpandedEvidence((p) => !p)}
+                className="flex w-full items-center justify-between px-6 py-4 text-left"
+              >
+                <span className="font-display text-sm font-semibold text-ink">
+                  Supporting Statistical Evidence ({story.supporting_evidence.length} items)
+                </span>
+                <ChevronDown
+                  className={`h-4 w-4 text-ink-muted transition-transform ${expandedEvidence ? 'rotate-180' : ''}`}
+                />
+              </button>
+              <AnimatePresence initial={false}>
+                {expandedEvidence && (
+                  <motion.div
+                    initial={{ height: 0, opacity: 0 }}
+                    animate={{ height: 'auto', opacity: 1 }}
+                    exit={{ height: 0, opacity: 0 }}
+                    className="overflow-hidden border-t border-line"
+                  >
+                    <div className="grid gap-3 p-6 sm:grid-cols-2">
+                      {story.supporting_evidence.map((ev, i) => (
+                        <pre
+                          key={i}
+                          className="overflow-x-auto rounded-xl bg-surface-muted/60 p-3 font-mono text-[11px] text-ink-secondary"
+                        >
+                          {JSON.stringify(ev, null, 2)}
+                        </pre>
+                      ))}
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+          )}
 
           {/* Discoveries & Recommendations Grid */}
           <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
@@ -247,6 +372,13 @@ export const StorytellingStudio: React.FC = () => {
               <ul className="mt-1.5 list-disc space-y-1 pl-4">
                 {story.analytical_limitations.map((l, i) => <li key={i}>{l}</li>)}
               </ul>
+            </div>
+          )}
+
+          {story.final_conclusion && (
+            <div className="orion-card border-indigo-electric/30 bg-indigo-50/40 p-6 dark:bg-indigo-950/20">
+              <h3 className="font-display text-base font-semibold text-ink">Conclusion</h3>
+              <p className="mt-2 text-sm leading-relaxed text-ink-secondary">{story.final_conclusion}</p>
             </div>
           )}
         </article>

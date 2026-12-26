@@ -12,6 +12,7 @@ import {
   TrendingUp,
   Wand2,
 } from 'lucide-react';
+import { motion } from 'framer-motion';
 import { PageTransition } from '@/components/animations/MotionPrimitives';
 import { Badge, EmptyState, ErrorBanner, PageHeader } from '@/components/ui/Primitives';
 import { useActiveDataset } from '@/hooks/useDatasets';
@@ -168,23 +169,29 @@ export const AnalysisHistory: React.FC = () => {
 
       {!historyQuery.isLoading && timeline.length === 0 && (
         <EmptyState
-          icon={<History className="h-6 w-6" />}
+          illustration="history"
           title="Nothing in this view"
           description="Activity appears here as you upload data, clean it, ask Copilot, train models, and export reports."
         />
       )}
 
-      <ol className="space-y-2">
-        {timeline.map((item) => {
+      <ol className="relative space-y-2.5 before:absolute before:left-5 before:top-4 before:bottom-4 before:w-px before:bg-line">
+        {timeline.map((item, idx) => {
           const Icon = iconFor(item.item_type);
           return (
-            <li key={`${item.item_type}-${item.item_id}-${item.created_at}`}>
+            <motion.li
+              key={`${item.item_type}-${item.item_id}-${item.created_at}`}
+              initial={{ opacity: 0, x: -8 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.2, delay: Math.min(idx * 0.025, 0.3) }}
+              className="relative pl-1"
+            >
               <button
                 type="button"
                 onClick={() => openItem(item)}
-                className="orion-card flex w-full items-center gap-3 p-4 text-left transition hover:border-indigo-electric/40"
+                className="orion-card orion-card-hover flex w-full items-center gap-3 p-4 text-left transition"
               >
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-indigo-50 text-indigo-cosmic dark:bg-indigo-950/60 dark:text-indigo-300">
+                <span className="relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-indigo-50 text-indigo-cosmic dark:bg-indigo-950/60 dark:text-indigo-300 ring-4 ring-surface-canvas">
                   <Icon className="h-4 w-4" />
                 </span>
                 <span className="min-w-0 flex-1">
@@ -196,7 +203,7 @@ export const AnalysisHistory: React.FC = () => {
                 </Badge>
                 <span className="shrink-0 text-xs text-ink-muted">{formatRelativeTime(item.created_at)}</span>
               </button>
-            </li>
+            </motion.li>
           );
         })}
       </ol>

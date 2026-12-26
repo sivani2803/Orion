@@ -9,7 +9,7 @@ import { toast } from 'sonner';
 import { OrionLogo } from '@/components/ui/OrionLogo';
 import { useAuthStore } from '@/stores/authStore';
 import { extractApiError } from '@/services/apiClient';
-import authCelestial from '@/assets/images/auth-celestial.jpg';
+import authWorkspace from '@/assets/images/auth-workspace.webp';
 
 const loginSchema = z.object({
   identifier: z.string().min(3, 'Enter your email address or username.'),
@@ -48,31 +48,39 @@ export const Login: React.FC = () => {
 
   return (
     <div className="grid min-h-screen bg-surface-canvas lg:grid-cols-12">
-      {/* Left Celestial Art Panel */}
+      {/* Left Studio Photography Panel */}
       <div className="relative hidden overflow-hidden lg:col-span-6 lg:block">
-        <img
-          src={authCelestial}
-          alt="ORION celestial twilight illustration"
+        <motion.img
+          initial={{ scale: 1.06, opacity: 0.85 }}
+          animate={{ scale: 1, opacity: 1 }}
+          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+          src={authWorkspace}
+          alt="Contemporary ORION data intelligence studio workspace"
           className="h-full w-full object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-midnight/90 via-midnight/35 to-midnight/20" />
+        <div className="absolute inset-0 bg-gradient-to-t from-midnight/90 via-midnight/40 to-midnight/20" />
         <div className="absolute inset-0 flex flex-col justify-between p-10 text-white">
           <Link to="/">
             <OrionLogo size="md" inverted showTagline />
           </Link>
-          <div className="max-w-md">
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 0.15 }}
+            className="max-w-md"
+          >
             <p className="font-display text-3xl font-bold leading-tight">
-              Return to your analytical constellation.
+              Return to your analytical workspace.
             </p>
-            <p className="mt-3 text-sm leading-relaxed text-indigo-100/80">
+            <p className="mt-3 text-sm leading-relaxed text-indigo-100/85">
               Every dataset version, saved Plotly figure, trained ML model, conversation thread, and
               PDF report stays securely isolated inside your workspace.
             </p>
-            <div className="mt-6 flex items-center gap-2 text-xs text-emerald-300">
+            <div className="mt-6 flex items-center gap-2 text-xs text-teal-300">
               <ShieldCheck className="h-4 w-4" />
               Argon2id hashing • JWT Bearer isolation
             </div>
-          </div>
+          </motion.div>
         </div>
       </div>
 

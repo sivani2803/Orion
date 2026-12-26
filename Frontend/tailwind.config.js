@@ -11,6 +11,10 @@ export default {
           cosmic: '#4338CA',
           electric: '#6366F1',
         },
+        teal: {
+          muted: '#0D9488',
+          soft: '#14B8A6',
+        },
         lavender: '#A78BFA',
         periwinkle: '#E0E7FF',
         emerald: {
@@ -33,15 +37,15 @@ export default {
         },
       },
       fontFamily: {
-        display: ['"Space Grotesk"', 'Inter', 'system-ui', 'sans-serif'],
-        sans: ['Inter', 'Manrope', 'system-ui', 'sans-serif'],
+        display: ['"Space Grotesk"', '"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
+        sans: ['Inter', '"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
         mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
       boxShadow: {
         soft: '0 1px 2px rgba(16, 24, 40, 0.04), 0 8px 24px -8px rgba(67, 56, 202, 0.08)',
         card: '0 1px 3px rgba(16, 24, 40, 0.04), 0 12px 32px -12px rgba(16, 24, 40, 0.08)',
-        glow: '0 0 0 1px rgba(99, 102, 241, 0.16), 0 16px 40px -12px rgba(67, 56, 202, 0.22)',
-        orb: '0 12px 48px -8px rgba(99, 102, 241, 0.35)',
+        glow: '0 0 0 1px rgba(99, 102, 241, 0.14), 0 18px 44px -12px rgba(67, 56, 202, 0.18)',
+        orb: '0 12px 48px -8px rgba(13, 148, 136, 0.28)',
       },
       borderRadius: {
         '2xl': '1rem',
@@ -49,7 +53,7 @@ export default {
       },
       backgroundImage: {
         'orion-mesh':
-          'radial-gradient(ellipse 80% 50% at 15% 10%, rgba(224, 231, 255, 0.85), transparent 60%), radial-gradient(ellipse 65% 45% at 88% 18%, rgba(167, 139, 250, 0.25), transparent 55%), radial-gradient(ellipse 50% 45% at 50% 95%, rgba(16, 185, 129, 0.08), transparent 60%)',
+          'radial-gradient(ellipse 80% 50% at 15% 10%, rgba(224, 231, 255, 0.78), transparent 60%), radial-gradient(ellipse 65% 45% at 88% 18%, rgba(13, 148, 136, 0.10), transparent 55%), radial-gradient(ellipse 50% 45% at 50% 95%, rgba(167, 139, 250, 0.12), transparent 60%)',
       },
       keyframes: {
         floatSlow: {

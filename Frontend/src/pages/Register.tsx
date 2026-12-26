@@ -9,7 +9,7 @@ import { toast } from 'sonner';
 import { OrionLogo } from '@/components/ui/OrionLogo';
 import { useAuthStore } from '@/stores/authStore';
 import { extractApiError } from '@/services/apiClient';
-import authCelestial from '@/assets/images/auth-celestial.jpg';
+import authWorkspace from '@/assets/images/auth-workspace.webp';
 
 const registerSchema = z.object({
   full_name: z.string().max(150).optional(),
@@ -64,27 +64,35 @@ export const Register: React.FC = () => {
 
   return (
     <div className="grid min-h-screen bg-surface-canvas lg:grid-cols-12">
-      {/* Left Celestial Art Panel */}
+      {/* Left Studio Photography Panel */}
       <div className="relative hidden overflow-hidden lg:col-span-6 lg:block">
-        <img
-          src={authCelestial}
-          alt="ORION celestial twilight illustration"
+        <motion.img
+          initial={{ scale: 1.06, opacity: 0.85 }}
+          animate={{ scale: 1, opacity: 1 }}
+          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+          src={authWorkspace}
+          alt="Contemporary ORION data intelligence studio workspace"
           className="h-full w-full object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-midnight/90 via-midnight/35 to-midnight/20" />
+        <div className="absolute inset-0 bg-gradient-to-t from-midnight/90 via-midnight/40 to-midnight/20" />
         <div className="absolute inset-0 flex flex-col justify-between p-10 text-white">
           <Link to="/">
             <OrionLogo size="md" inverted showTagline />
           </Link>
-          <div className="max-w-md">
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 0.15 }}
+            className="max-w-md"
+          >
             <p className="font-display text-3xl font-bold leading-tight">
               Start uncovering patterns in minutes.
             </p>
-            <p className="mt-3 text-sm leading-relaxed text-indigo-100/80">
+            <p className="mt-3 text-sm leading-relaxed text-indigo-100/85">
               Upload CSV, Excel, JSON, or TSV datasets, profile quality, run AI-guided discovery,
               train predictive models, and export publication-grade PDF narratives.
             </p>
-          </div>
+          </motion.div>
         </div>
       </div>
 

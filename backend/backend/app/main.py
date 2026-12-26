@@ -28,6 +28,7 @@ from app.routers import (
     storytelling,
     users,
     visualizations,
+    voice,
 )
 
 from app.utils.logger import configure_logging
@@ -130,6 +131,7 @@ def create_app() -> FastAPI:
         comparisons,
         reports,
         history,
+        voice,
     ):
         application.include_router(
             router_module.router,

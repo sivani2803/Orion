@@ -3,15 +3,17 @@ import { Link } from 'react-router-dom';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { GitCompareArrows, Loader2 } from 'lucide-react';
 import { toast } from 'sonner';
+import { motion } from 'framer-motion';
 import { PageTransition } from '@/components/animations/MotionPrimitives';
 import { Badge, EmptyState, ErrorBanner, PageHeader } from '@/components/ui/Primitives';
+import { ReadAloudButton } from '@/components/voice/ReadAloudButton';
+import { SynchronizedText } from '@/components/voice/SynchronizedText';
 import { OrionPlotlyChart } from '@/components/charts/OrionPlotlyChart';
 import { useActiveDataset } from '@/hooks/useDatasets';
 import { comparisonService } from '@/services/intelligenceService';
 import { extractApiError } from '@/services/apiClient';
 import type { ComparisonMode, ComparisonRequest, ComparisonResponse, PlotlyFigure } from '@/types/api';
 import { formatDateTime, formatNumber, safeCellDisplay } from '@/utils/format';
-import datasetSurfaces from '@/assets/images/dataset-surfaces.jpg';
 
 const MODES: { value: ComparisonMode; label: string; hint: string }[] = [
   { value: 'categories', label: 'Categories', hint: 'Compare groups inside one column' },
@@ -111,7 +113,7 @@ export const Comparisons: React.FC = () => {
       <PageTransition>
         <PageHeader title="Comparisons" />
         <EmptyState
-          imageSrc={datasetSurfaces}
+          illustration="comparisons"
           title="Select a dataset to compare"
           description="ORION compares datasets, time periods, categories, regions, and variables with charts and a grounded narrative."
           action={
@@ -135,21 +137,29 @@ export const Comparisons: React.FC = () => {
         subtitle={`Contrast patterns in ${activeDataset?.name ?? 'the active dataset'} across groups, periods, variables, or a second dataset.`}
       />
 
-      <div className="flex flex-wrap gap-1.5">
-        {MODES.map((item) => (
-          <button
-            key={item.value}
-            type="button"
-            onClick={() => setMode(item.value)}
-            className={`rounded-xl border px-3 py-2 text-left text-xs font-medium transition sm:text-sm ${
-              mode === item.value
-                ? 'border-indigo-electric bg-indigo-50 text-indigo-cosmic dark:bg-indigo-950/60 dark:text-indigo-200'
-                : 'border-line bg-surface text-ink-secondary hover:border-indigo-electric/40'
-            }`}
-          >
-            {item.label}
-          </button>
-        ))}
+      <div className="inline-flex flex-wrap gap-1.5 rounded-2xl border border-line bg-surface p-1.5 shadow-soft">
+        {MODES.map((item) => {
+          const active = mode === item.value;
+          return (
+            <button
+              key={item.value}
+              type="button"
+              onClick={() => setMode(item.value)}
+              className={`relative rounded-xl px-3.5 py-2 text-left text-xs font-medium transition sm:text-sm ${
+                active ? 'text-white' : 'text-ink-secondary hover:text-ink'
+              }`}
+            >
+              {active && (
+                <motion.span
+                  layoutId="compare-mode-pill"
+                  className="absolute inset-0 rounded-xl bg-gradient-to-r from-indigo-cosmic to-teal-muted"
+                  transition={{ type: 'spring', stiffness: 400, damping: 30 }}
+                />
+              )}
+              <span className="relative z-10">{item.label}</span>
+            </button>
+          );
+        })}
       </div>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
@@ -292,7 +302,7 @@ export const Comparisons: React.FC = () => {
 
           {!result && !generateMutation.isPending && (
             <EmptyState
-              icon={<GitCompareArrows className="h-6 w-6" />}
+              illustration="comparisons"
               title="No comparison yet"
               description="Choose a mode, set the columns ORION should contrast, and run the comparison. Results stay in your workspace history."
             />
@@ -308,15 +318,31 @@ export const Comparisons: React.FC = () => {
           {result && !generateMutation.isPending && (
             <>
               <article className="orion-card space-y-3 p-6">
-                <div className="flex flex-wrap items-center gap-2">
-                  <Badge variant="indigo" className="capitalize">
-                    {result.comparison_mode.replace(/_/g, ' ')}
-                  </Badge>
-                  <Badge variant={result.used_ai ? 'emerald' : 'amber'}>
-                    {result.used_ai ? 'AI narrative' : 'Deterministic narrative'}
-                  </Badge>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <Badge variant="indigo" className="capitalize">
+                      {result.comparison_mode.replace(/_/g, ' ')}
+                    </Badge>
+                    <Badge variant={result.used_ai ? 'emerald' : 'amber'}>
+                      {result.used_ai ? 'AI narrative' : 'Deterministic narrative'}
+                    </Badge>
+                  </div>
+                  <ReadAloudButton
+                    title="Comparison Summary"
+                    text={result.narrative}
+                    datasetId={activeDatasetId}
+                    datasetName={activeDataset?.name}
+                    sourceKey={`comparison-${result.id}`}
+                  />
                 </div>
-                <p className="text-sm leading-relaxed text-ink-secondary">{result.narrative}</p>
+                <SynchronizedText
+                  text={result.narrative}
+                  sourceKey={`comparison-${result.id}`}
+                  title="Comparison Summary"
+                  datasetId={activeDatasetId}
+                  datasetName={activeDataset?.name}
+                  className="text-sm text-ink-secondary"
+                />
                 {result.limitations.length > 0 && (
                   <ul className="list-disc space-y-1 pl-4 text-xs text-ink-muted">
                     {result.limitations.map((item) => (

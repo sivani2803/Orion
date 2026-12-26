@@ -2,8 +2,10 @@ import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { Activity, AlertTriangle, GitCommitHorizontal, Lightbulb, Sparkles, TrendingUp } from 'lucide-react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { PageTransition } from '@/components/animations/MotionPrimitives';
 import { Badge, EmptyState, ErrorBanner, PageHeader } from '@/components/ui/Primitives';
+import { ReadAloudButton } from '@/components/voice/ReadAloudButton';
 import { OrionPlotlyChart } from '@/components/charts/OrionPlotlyChart';
 import { useActiveDataset } from '@/hooks/useDatasets';
 import { analyticsService } from '@/services/analyticsService';
@@ -85,7 +87,7 @@ export const AnalyticsLab: React.FC = () => {
       <PageTransition>
         <PageHeader title="Analytics Lab" />
         <EmptyState
-          icon={<Activity className="h-6 w-6" />}
+          illustration="analytics"
           title="No dataset selected"
           description="Choose a dataset to inspect descriptive statistics, correlations, anomalies, trends, and pattern discoveries."
           action={
@@ -126,14 +128,21 @@ export const AnalyticsLab: React.FC = () => {
               key={t.id}
               type="button"
               onClick={() => setTab(t.id)}
-              className={`inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-medium transition sm:text-sm ${
+              className={`relative inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-medium transition sm:text-sm ${
                 active
-                  ? 'bg-gradient-to-r from-indigo-cosmic to-indigo-electric text-white shadow-soft'
+                  ? 'text-white'
                   : 'text-ink-secondary hover:bg-surface-muted hover:text-ink'
               }`}
             >
-              <Icon className="h-4 w-4" />
-              {t.label}
+              {active && (
+                <motion.span
+                  layoutId="lab-tab-pill"
+                  className="absolute inset-0 rounded-xl bg-gradient-to-r from-indigo-cosmic to-teal-muted shadow-soft"
+                  transition={{ type: 'spring', stiffness: 400, damping: 30 }}
+                />
+              )}
+              <Icon className="relative z-10 h-4 w-4" />
+              <span className="relative z-10">{t.label}</span>
             </button>
           );
         })}
@@ -197,7 +206,16 @@ export const AnalyticsLab: React.FC = () => {
 
               {statsQuery.data.interpretations.length > 0 && (
                 <div className="orion-card p-6">
-                  <h3 className="mb-3 font-display text-base font-semibold text-ink">Statistical Interpretations</h3>
+                  <div className="mb-3 flex items-center justify-between gap-2">
+                    <h3 className="font-display text-base font-semibold text-ink">Statistical Interpretations</h3>
+                    <ReadAloudButton
+                      title="Statistical Interpretations"
+                      text={statsQuery.data.interpretations.join(' ')}
+                      datasetId={activeDatasetId}
+                      datasetName={activeDataset?.name}
+                      sourceKey="analytics-stats"
+                    />
+                  </div>
                   <ul className="space-y-2 text-sm text-ink-secondary">
                     {statsQuery.data.interpretations.map((line, idx) => (
                       <li key={idx} className="flex items-start gap-2">
@@ -324,7 +342,16 @@ export const AnalyticsLab: React.FC = () => {
               <div className="orion-card p-6">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <h2 className="font-display text-lg font-semibold text-ink">Consensus Anomaly Summary</h2>
-                  <Badge variant="amber">{anomaliesQuery.data.methods_applied.join(' • ')}</Badge>
+                  <div className="flex items-center gap-2">
+                    <ReadAloudButton
+                      title="Anomaly Summary"
+                      text={anomaliesQuery.data.summary}
+                      datasetId={activeDatasetId}
+                      datasetName={activeDataset?.name}
+                      sourceKey="analytics-anomalies"
+                    />
+                    <Badge variant="amber">{anomaliesQuery.data.methods_applied.join(' • ')}</Badge>
+                  </div>
                 </div>
                 <p className="mt-2 text-sm text-ink-secondary">{anomaliesQuery.data.summary}</p>
               </div>
@@ -371,7 +398,17 @@ export const AnalyticsLab: React.FC = () => {
                 <div key={ins.id ?? i} className="orion-card p-5 space-y-2.5">
                   <div className="flex items-start justify-between gap-2">
                     <h3 className="font-display text-sm font-semibold text-ink">{ins.title}</h3>
-                    <Badge variant="indigo">Score {ins.significance_score.toFixed(2)}</Badge>
+                    <div className="flex items-center gap-1.5">
+                      <ReadAloudButton
+                        variant="compact"
+                        title={ins.title}
+                        text={`${ins.title}. ${ins.description}`}
+                        datasetId={activeDatasetId}
+                        datasetName={activeDataset?.name}
+                        sourceKey={`analytics-insight-${ins.id ?? i}`}
+                      />
+                      <Badge variant="indigo">Score {ins.significance_score.toFixed(2)}</Badge>
+                    </div>
                   </div>
                   <p className="text-xs leading-relaxed text-ink-secondary">{ins.description}</p>
                   <div className="flex flex-wrap gap-1.5">

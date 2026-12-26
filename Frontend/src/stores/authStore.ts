@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { authService } from '@/services/authService';
 import { getAuthToken, registerUnauthorizedHandler, setAuthToken } from '@/services/apiClient';
+import { useAudioStore } from '@/stores/audioStore';
 import type { LoginPayload, RegisterPayload, UserResponse } from '@/types/api';
 
 interface AuthState {
@@ -77,6 +78,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
   },
 
   logout: () => {
+    useAudioStore.getState().stopAndReset();
     setAuthToken(null);
     set({ user: null, token: null });
   },

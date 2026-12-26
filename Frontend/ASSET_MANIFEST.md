@@ -1,23 +1,26 @@
 # ORION Visual Asset Manifest
 
-All generated assets are stored locally in `src/assets/images/` and bundled by Vite for optimal caching and zero external dependencies.
+All generated visual assets are stored locally in `src/assets/images/` as optimized `.webp` files and bundled by Vite for zero external dependencies.
 
 ## Generated Assets (Included)
 
 | Asset | File | Aspect Ratio | Usage |
 |---|---|---|---|
-| Celestial Data-Network Hero | `src/assets/images/hero-celestial.jpg` | 16:9 | Landing page hero section |
-| AI Assistant Orbital Sphere | `src/assets/images/copilot-orb.jpg` | 1:1 | ORION Copilot avatar & landing preview |
-| Layered Analytical Surfaces | `src/assets/images/dataset-surfaces.jpg` | 4:3 | Dataset exploration & workspace previews |
-| Predictive Trajectories | `src/assets/images/predictive-trajectories.jpg` | 4:3 | Predictive Intelligence & forecasting showcase |
-| Celestial Auth Illustration | `src/assets/images/auth-celestial.jpg` | 3:4 | Login & Registration split-screen panel |
-| Custom Vector Logo & Favicon | `public/favicon.svg`, `src/components/ui/OrionLogo.tsx` | Vector SVG | Brand mark across app shell, auth, landing, and browser tab |
+| Collaborative Data Workspace Hero | `src/assets/images/landing-hero.webp` | 16:9 | Landing page cinematic hero section |
+| Contemporary Intelligence Studio | `src/assets/images/auth-workspace.webp` | 3:4 | Login & Registration split-screen panel |
+| Analyst Workstation | `src/assets/images/dataset-studio.webp` | 4:3 | Dataset Studio & Dashboard welcome banner |
+| Raw-to-Structured Data Transformation | `src/assets/images/data-cleaning.webp` | 4:3 | Data Cleaning pipeline & scroll-storytelling stage |
 
 ## Pending Assets (Image Generation Quota Exhausted)
 
-The following additional bespoke illustrations could not be generated during this session because the image-generation model reached its quota limit (`HTTP 429 RESOURCE_EXHAUSTED`). In the UI, these slots use cohesive vector/Three.js visualizations or reuse the matching generated assets above so there are zero broken images.
+The following additional bespoke assets could not be generated during this session because the image-generation model reached its quota limit (`HTTP 429 RESOURCE_EXHAUSTED`). In the UI, these slots use bespoke human-centric editorial SVG/Lottie/Three.js interactive visuals or the cohesive generated studio photography above so there are zero broken URLs or placeholder boxes.
 
-1. **`orion-constellation-3d.jpg` (16:9)** — Abstract 3D visualization of scattered luminous data points converging into the Orion constellation hourglass shape on a cloud-white (`#F8FAFC`) studio backdrop with cosmic indigo (`#4338CA`), lavender (`#A78BFA`), and emerald (`#10B981`) threads. *(Currently rendered interactively via live Three.js/Canvas starfield in `ConstellationCanvas.tsx`.)*
-2. **`storytelling-editorial.jpg` (4:3)** — Floating cream-white glass editorial cards intertwining with indigo, electric blue, and lavender ribbon waveforms and abstract chart silhouettes on `#F8FAFC`.
-3. **`empty-workspace.jpg` (4:3)** — Three floating frosted glass plates over `#F8FAFC` with pale periwinkle star dots and a central cosmic indigo diamond node.
-4. **`report-generation.jpg` (4:3)** — Stacked translucent white document folios with indigo abstract chart lines, lavender light beams, and an emerald verification prism on `#F8FAFC`.
+1. **`analytics-lab.webp` (4:3)** — *Prompt:* "Generate a professional editorial photograph of a collaborative research environment where two analysts examine statistical patterns, regression charts, and structured data visualizations on a large wall-mounted display and glass table, warm natural daylight, contemporary architecture, 4:3 aspect ratio. No outer space or sci-fi clichés."
+2. **`ai-copilot.webp` (1:1)** — *Prompt:* "Generate an elegant, realistic architectural AI interface visual featuring layered translucent frosted glass UI panels, clean conversational typography cards, and soft indigo and muted teal light refractions over a refined off-white and soft slate surface. Human-centric modern product design, 1:1 aspect ratio. No humanoid robots, no outer space, no stars."
+3. **`storytelling-studio.webp` (16:9)** — *Prompt:* "Generate a cinematic editorial photograph of a confident strategist presenting complex analytical findings and visual data stories on a large crisp architectural screen to an engaged small team in a sunlit modern boardroom, warm wood and glass interior, 16:9 aspect ratio. No outer space or sci-fi clichés."
+4. **`predictive-intelligence.webp` (4:3)** — *Prompt:* "Generate a modern business intelligence environment photograph featuring professionals exploring future scenarios, trend lines, and forecast curves on a sleek curved display in a bright contemporary office, refined indigo and teal accents, 4:3 aspect ratio. No outer space or sci-fi clichés."
+5. **`comparative-analytics.webp` (4:3)** — *Prompt:* "Generate a premium conceptual studio photograph showing two side-by-side minimalist analytical workstations on a clean architectural desk, displaying comparative performance charts, variance indicators, and dual business outcome dashboards in refined indigo and muted teal tones, 4:3 aspect ratio."
+6. **`reports-center.webp` (4:3)** — *Prompt:* "Generate a professional editorial photograph featuring elegantly designed printed analytical reports with crisp typography and subtle indigo/teal charts, a sleek open laptop, and a fountain pen on a warm oak and stone modern workspace table in soft natural daylight, 4:3 aspect ratio."
+7. **`empty-datasets.webp` (4:3)** — *Prompt:* "Generate a clean, refined minimalist editorial 3D illustration for an empty dataset state: translucent frosted glass table sheets and soft indigo/teal geometric folder layers resting on a cloud-white studio surface, calm and inviting, 4:3 aspect ratio."
+8. **`empty-conversations.webp` (4:3)** — *Prompt:* "Generate a clean, refined minimalist editorial 3D illustration for an empty AI conversation state: two overlapping translucent frosted glass dialogue cards with subtle indigo and muted teal light accents on a cloud-white studio surface, modern product design, 4:3 aspect ratio."
+9. **`empty-reports.webp`, `empty-history.webp`, `empty-predictions.webp` (4:3)** — *Prompt:* "Generate a clean, refined minimalist editorial 3D illustration for empty reports, history, and predictions states: a serene arrangement of frosted glass document folios, a delicate timeline ribbon, and a smooth rising glass curve on a cloud-white studio surface with indigo and muted teal accents, 4:3 aspect ratio."

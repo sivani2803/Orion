@@ -111,6 +111,14 @@ class Settings(BaseSettings):
     PROCESSED_DIRECTORY: str = "storage/processed"
     REPORT_DIRECTORY: str = "storage/reports"
     MODEL_DIRECTORY: str = "storage/models"
+    AUDIO_DIRECTORY: str = "storage/audio"
+
+    VOICE_PROVIDER: str = "auto"
+    AZURE_SPEECH_KEY: str = ""
+    AZURE_SPEECH_REGION: str = ""
+    ELEVENLABS_API_KEY: str = ""
+    VOICE_MAX_TEXT_LENGTH: int = 8000
+    VOICE_MAX_FILE_SIZE_MB: int = 25
 
     CORS_ORIGINS: str = (
         "http://localhost:3000,http://127.0.0.1:3000,"
@@ -185,6 +193,10 @@ class Settings(BaseSettings):
         return self._resolve_dir(self.MODEL_DIRECTORY)
 
     @property
+    def audio_dir(self) -> Path:
+        return self._resolve_dir(self.AUDIO_DIRECTORY)
+
+    @property
     def groq_model_capabilities(self) -> dict[str, object]:
         caps = SUPPORTED_GROQ_MODELS.get(self.GROQ_MODEL)
         if caps is not None:
@@ -199,7 +211,13 @@ class Settings(BaseSettings):
         }
 
     def ensure_directories(self) -> None:
-        for directory in (self.upload_dir, self.processed_dir, self.report_dir, self.model_dir):
+        for directory in (
+            self.upload_dir,
+            self.processed_dir,
+            self.report_dir,
+            self.model_dir,
+            self.audio_dir,
+        ):
             directory.mkdir(parents=True, exist_ok=True)
 
     @staticmethod
