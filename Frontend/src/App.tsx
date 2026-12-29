@@ -7,6 +7,7 @@ import { ProtectedRoute } from '@/routes/ProtectedRoute';
 import { useAuthStore } from '@/stores/authStore';
 import { applyThemeClass, useWorkspaceStore } from '@/stores/workspaceStore';
 import { OrionLogo } from '@/components/ui/OrionLogo';
+import { Analytics } from "@vercel/analytics/react";
 
 const Landing = lazy(() => import('@/pages/Landing').then((m) => ({ default: m.Landing })));
 const Login = lazy(() => import('@/pages/Login').then((m) => ({ default: m.Login })));
@@ -86,7 +87,10 @@ export const App: React.FC = () => {
             </Route>
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
-        </Suspense>
+                </Suspense>
+
+        <Analytics />
+
       </BrowserRouter>
       <Toaster
         position="top-right"
